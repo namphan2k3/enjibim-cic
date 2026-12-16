@@ -102,23 +102,37 @@ p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 14px;
   height: 77px;
 }
 
 .logo {
-  width: 176px;
-  height: 62px;
+  width: 166px;
+  height: 58px;
   object-fit: contain;
   display: block;
 }
 
 .navlinks {
   display: flex;
-  gap: 24px;
+  gap: 6px;
   align-items: center;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
+}
+
+.navlinks a {
+  padding: 6px 9px;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.desktop-cta {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .navlinks a:hover {
@@ -336,31 +350,40 @@ dialog button {
   float: right;
 }
 
-@media (max-width: 950px) {
-  .navlinks {
-    gap: 12px;
-    font-size: 12px;
+@media (max-width: 1220px) {
+  .nav {
+    gap: 10px;
   }
   .logo {
-    width: 145px;
+    width: 132px;
+    height: 46px;
+  }
+  .navlinks {
+    gap: 2px;
+    font-size: 12.5px;
+  }
+  .navlinks a {
+    padding: 5px 6px;
+  }
+  .desktop-cta {
+    padding: 9px 12px;
+    font-size: 12.5px;
   }
 }
 
-@media (max-width: 720px) {
-  .nav {
-    height: 65px;
-  }
+@media (max-width: 960px) {
   .navlinks {
     display: none;
     position: absolute;
-    top: 65px;
+    top: 77px;
     left: 0;
     right: 0;
     background: #fff;
-    padding: 20px 5%;
+    padding: 18px 5%;
     box-shadow: 0 10px 20px #0001;
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
     font-size: 15px;
   }
   .navlinks.open {
@@ -375,6 +398,15 @@ dialog button {
   }
   .desktop-cta {
     display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    height: 65px;
+  }
+  .navlinks {
+    top: 65px;
   }
   .split {
     grid-template-columns: 1fr;
@@ -2283,14 +2315,6 @@ dialog button {
   transform-origin: left center;
   background: linear-gradient(90deg, #f75e1c, #fd9511 65%, #ffb005);
   will-change: transform;
-}
-
-.navlinks a {
-  padding: 6px 10px;
-  border-radius: 7px;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
 }
 
 .navlinks a[aria-current='location'] {

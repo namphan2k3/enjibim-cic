@@ -19,6 +19,19 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 11:46] – Navigation: Bổ sung đủ `Phiên bản`, `Liên hệ`, `FAQ` vào menu theo đúng thứ tự trang
+- **Mục tiêu phiên:**
+  - Thêm 3 mục còn lại (`Phiên bản`, `Liên hệ`, `FAQ`) vào `NAV.items` theo đúng thứ tự từ trên xuống của các section trên trang (`Tương thích` → `Tổng quan` → `Ứng dụng` → `Sản phẩm` → `Trung tâm hỗ trợ` → `Phiên bản` → `Liên hệ` → `FAQ`), giữ thanh menu desktop 1 dòng gọn ở cả `1440×900` và `1024×768`.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/content/defaults.vi.json` & `src/content/published.json`: cập nhật `NAV.items` lên 8 mục đúng thứ tự section.
+  - `src/styles/landing.css`: tinh chỉnh khoảng cách `.nav`/`.navlinks` và breakpoint `1220px` + `960px` (chuyển hamburger sạch từ `<= 960px` để không rớt dòng trên tablet).
+  - `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, 5-Viewport Audit & Git):**
+  - `npm run build` & `npm run ci:gate`: PASS (`secret-scan` 0, `tsc` 0, `test:cms-build` 4/4, `governance.test.mjs` 7/7, `preflight` 0 blocker).
+  - Audit 5 khung nhìn trên `http://127.0.0.1:4175/`: `1440×900` (`singleRow: true`, `maxHeight: 34`) & `1024×768` (`singleRow: true`, `maxHeight: 31`, `ctaRight: 971`) đều nằm gọn 1 dòng; `768×1024`, `375×812`, `360×740` chuyển menu `☰` sạch, **0 tràn ngang**, **0 lỗi console**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` chạy tại `http://127.0.0.1:4175/` để người dùng kiểm tra trước khi chuyển sang Phase 5.
+
 ## [2026-12-16 11:43] – UI Polish: Tăng nhẹ kích thước nút nổi góc trái (`60×60px`)
 - **Mục tiêu phiên:** Tăng nhẹ kích thước nút tròn dùng thử `.enji-fab-trial` từ `52×52px` lên `60×60px` (icon `26×26px`) để dễ quan sát và bấm hơn trên desktop.
 - **Các tệp tạo mới / chỉnh sửa chính:** `src/styles/landing.css`, `docs/07-WORKLOG.md`.

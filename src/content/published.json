@@ -47,6 +47,21 @@
             "id": "support",
             "label": "Trung tâm hỗ trợ",
             "href": "#support"
+          },
+          {
+            "id": "versions",
+            "label": "Phiên bản",
+            "href": "#versions"
+          },
+          {
+            "id": "contact",
+            "label": "Liên hệ",
+            "href": "#contact"
+          },
+          {
+            "id": "faq",
+            "label": "FAQ",
+            "href": "#faq"
           }
         ],
         "ctaLabel": "Đăng ký tư vấn",
