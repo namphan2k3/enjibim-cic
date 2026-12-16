@@ -85,6 +85,35 @@ export const CONSULTATION_VARIANT_VI: ThankYouVariantCopy = {
         },
       ],
     },
+    'Đăng ký dùng thử': {
+      subtitleNote: 'Bộ phận kỹ thuật CIC sẽ gửi liên kết tải bộ cài dùng thử miễn phí 30 ngày kèm hướng dẫn kích hoạt.',
+      steps: [
+        {
+          lead: 'Kiểm tra email xác nhận dùng thử',
+          text: ' – Thông tin yêu cầu bản dùng thử enjiBIM 30 ngày đã được hệ thống CIC ghi nhận.',
+        },
+        {
+          lead: 'Cấp bộ cài đặt & hướng dẫn kích hoạt',
+          text: ' – Chuyên viên CIC sẽ liên hệ xác nhận nhu cầu và hỗ trợ cài đặt:',
+          subItems: [
+            'Gửi đường dẫn bộ cài enjiBIM Windows 64-bit chính thức kèm hướng dẫn từng bước.',
+            'Hỗ trợ kiểm tra cấu hình máy (RAM, card đồ họa OpenGL/DirectX) để chạy mượt mô hình 3D.',
+          ],
+        },
+        {
+          lead: 'Điền thêm hồ sơ dùng thử nhanh (nếu cần)',
+          text: ' – Bạn có thể bổ sung chức danh và lĩnh vực qua ',
+          linkLabel: 'biểu mẫu dùng thử 30 ngày',
+          linkHref: '/#trialdialog',
+        },
+        {
+          lead: 'Đọc trước tài liệu thao tác cơ bản',
+          text: ' – Khám phá sẵn quy trình dự án, Layers và Styles tại ',
+          linkLabel: 'trình đọc tài liệu online',
+          linkHref: '/reader.html',
+        },
+      ],
+    },
     'Hỗ trợ kỹ thuật': {
       subtitleNote: 'Yêu cầu hỗ trợ đã được gán mã ưu tiên cho đội ngũ kỹ thuật CIC.',
       steps: [

@@ -19,6 +19,47 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 11:40] – UI Cleanup: Đưa nút nổi dùng thử sang góc trái dạng icon tối giản & bỏ mục Dùng thử khỏi menu
+- **Mục tiêu phiên:**
+  - Chuyển `.enji-fab-trial` sang góc dưới-trái (`left: 22px; bottom: 24px;`) dạng nút tròn tối giản chỉ gồm icon (`52×52px`, có `title`/`aria-label`), đồng thời bỏ mục `"Dùng thử"` khỏi thanh điều hướng `NAV.items`.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/content/defaults.vi.json` & `src/content/published.json`: bỏ `{ id: "trial", label: "Dùng thử", href: "#trialdialog" }` khỏi `NAV.items`.
+  - `src/App.tsx` & `src/styles/landing.css`: cập nhật `.enji-fab-trial` sang góc dưới-trái dạng tròn icon-only `52×52px` (tự ẩn từ `<= 960px` cho mobile).
+  - `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Browser Check & Git):**
+  - `npm run build` & `npm run ci:gate`: PASS (`secret-scan` 0, `tsc` 0, `test:cms-build` 4/4, `governance.test.mjs` 7/7, `preflight` 0 blocker).
+  - Chrome DevTools trên `http://127.0.0.1:4175/`: menu còn 5 mục (`Tương thích`, `Tổng quan`, `Ứng dụng`, `Sản phẩm`, `Trung tâm hỗ trợ`), `.enji-fab-trial` hiển thị góc dưới-trái `52×52px` (`left: 22, bottomGap: 24`), bấm mở `#trialdialog`, tự ẩn ở mobile `375×812`, **0 lỗi console**, **0 tràn ngang**.
+  - Đã commit & push đầy đủ các thay đổi (nhãn `"Ảnh minh họa"`, nhu cầu `"Đăng ký dùng thử"`, nút nổi icon bên trái, bỏ Dùng thử khỏi menu) lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` chạy tại `http://127.0.0.1:4175/` để người dùng kiểm tra trước khi chuyển sang Phase 5.
+
+## [2026-12-16 11:36] – UX & Lead Options: Thêm nhu cầu `"Đăng ký dùng thử"` và khôi phục nút nổi `"Dùng thử 30 ngày"`
+- **Mục tiêu phiên:**
+  - Bổ sung lựa chọn `"Đăng ký dùng thử"` vào dropdown `Nhu cầu` của form tư vấn `#lead` (kèm nội dung 4 bước riêng trên `/cam-on/tu-van/`) và khôi phục nút nổi `.enji-fab-trial` (`Dùng thử 30 ngày`) ở góc dưới-phải desktop.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/content/defaults.vi.json` & `src/content/published.json`: bổ sung `"Đăng ký dùng thử"` vào `CONTACT.needs`.
+  - `src/content/thankYouVariantsCopy.ts`: thêm `optionOverrides['Đăng ký dùng thử']` với 4 bước hướng dẫn nhận bộ cài, mở modal dùng thử và đọc tài liệu.
+  - `src/content/uiCopy.ts`, `src/App.tsx`, `src/styles/landing.css`: khôi phục `floatingTrialLabel`, nút `.enji-fab-trial.fx-btn.fx-shine.fx-pulse` trên desktop (tự ẩn từ `<= 960px` để nhường cho `MobileActionBar`).
+  - `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate` & Browser Check):**
+  - `npm run build` & `npm run ci:gate`: PASS (`secret-scan` 0, `tsc` 0, `test:cms-build` 4/4, `governance.test.mjs` 7/7, `preflight` 0 blocker).
+  - Chrome DevTools trên `http://127.0.0.1:4175/`: nút `.enji-fab-trial` hiển thị ở `1440×900`, bấm mở `#trialdialog` (`dialogOpenedFromFab: true`), tự ẩn trên mobile `375×812` (`display: none`); gửi `#lead` chọn `"Đăng ký dùng thử"` chuyển hướng tới `/cam-on/tu-van/` với badge `Nhu cầu đã chọn: Đăng ký dùng thử` và 4 bước hướng dẫn dùng thử, **0 lỗi console**, **0 tràn ngang**.
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` chạy tại `http://127.0.0.1:4175/` để người dùng kiểm tra.
+
+## [2026-12-16 11:32] – UI Polish: Gắn nhãn `"Ảnh minh họa"` cho 4 ảnh upload minh họa trong Gallery & Lightbox
+- **Mục tiêu phiên:**
+  - Gắn nhãn `"Ảnh minh họa"` tinh gọn lên đúng 4 ảnh minh họa người dùng gửi (`arch-concept-3d.jpg`, `interior-dining-living.jpg`, `interior-wood-lounge.jpg`, `vis-workstation-3d.jpg`) ở góc dưới-phải khung ảnh gallery và cạnh tiêu đề trong lightbox, không hiển thị trên các ảnh chụp phần mềm enjiBIM thật.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/content/defaults.vi.json` & `src/content/published.json`: thêm trường `credit` (`"Ảnh minh họa"` cho 4 ảnh minh họa, `""` cho ảnh chụp giao diện phần mềm).
+  - `src/components/GalleryCard.tsx`, `src/components/ImageLightbox.tsx`, `src/styles/landing.css`: render `.enji-shot-badge` và `.enji-lightbox-badge`.
+  - `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate` & Browser Visual Audit):**
+  - `npm run build` & `npm run ci:gate`: PASS (0 secret, 0 lỗi `tsc`, `test:cms-build` 4/4, `governance.test.mjs` 7/7, `preflight` 0 blocker).
+  - Chrome DevTools trên `http://127.0.0.1:4175/#features`: kiểm chứng nhãn `"Ảnh minh họa"` xuất hiện sắc nét ở góc dưới-phải trên `arch-concept-3d.jpg`, `interior-dining-living.jpg`, `vis-workstation-3d.jpg` và cạnh tiêu đề lightbox (`Phối cảnh ngoại thất công trình kiến trúc`), ẩn hoàn toàn trên ảnh phần mềm `9.png`, **0 lỗi console**, **0 lỗi tràn ngang** (`1440×900` & `375×812`).
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` tại `http://127.0.0.1:4175/` để người dùng kiểm tra trực tiếp.
+
 ## [2026-12-16 11:25] – Testability Note, Phase 5/6 Docs & Initial GitHub Push (`enjibim-cic`)
 - **Mục tiêu phiên:**
   - Giữ `#docdialog` luôn mở được để người dùng test đồng thời cả 3 form và 3 trang cảm ơn + trình đọc tài liệu, ghi chú rõ đầu việc cần chuyển đổi khi lên Production Phase 5/6 vào `docs/`, khởi tạo `README.md` và đẩy mã nguồn lên GitHub `namphan2k3/enjibim-cic`.

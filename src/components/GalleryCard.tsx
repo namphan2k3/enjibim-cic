@@ -71,6 +71,7 @@ export function GalleryCard({
             }}
           />
         </button>
+        {active.credit ? <span className="enji-shot-badge">{active.credit}</span> : null}
       </div>
 
       <div className="enji-gallery-controls">

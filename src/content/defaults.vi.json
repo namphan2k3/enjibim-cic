@@ -23,7 +23,6 @@
         { "id": "exchange", "label": "Tương thích", "href": "#exchange" },
         { "id": "overview", "label": "Tổng quan", "href": "#overview" },
         { "id": "features", "label": "Ứng dụng", "href": "#features" },
-        { "id": "trial", "label": "Dùng thử", "href": "#trialdialog" },
         { "id": "products", "label": "Sản phẩm", "href": "#products" },
         { "id": "support", "label": "Trung tâm hỗ trợ", "href": "#support" }
       ],
@@ -121,9 +120,14 @@
           "title": "Thiết kế kiến trúc",
           "desc": "Phát triển ý tưởng, tổ chức không gian và mô hình hóa công trình bằng các cấu kiện tham số.",
           "shots": [
-            { "id": "shot-3", "src": "/images/enjibim/3.png", "label": "Mô hình kiến trúc 3D" },
-            { "id": "shot-6", "src": "/images/enjibim/6.png", "label": "Thông số cấu kiện" },
-            { "id": "shot-arch-concept", "src": "/images/enjibim/arch-concept-3d.jpg", "label": "Phối cảnh ngoại thất công trình kiến trúc" }
+            { "id": "shot-3", "src": "/images/enjibim/3.png", "label": "Mô hình kiến trúc 3D", "credit": "" },
+            { "id": "shot-6", "src": "/images/enjibim/6.png", "label": "Thông số cấu kiện", "credit": "" },
+            {
+              "id": "shot-arch-concept",
+              "src": "/images/enjibim/arch-concept-3d.jpg",
+              "label": "Phối cảnh ngoại thất công trình kiến trúc",
+              "credit": "Ảnh minh họa"
+            }
           ]
         },
         {
@@ -131,10 +135,20 @@
           "title": "Thiết kế nội thất",
           "desc": "Bố trí không gian, vật liệu và nội thất theo phương án thiết kế.",
           "shots": [
-            { "id": "shot-7", "src": "/images/enjibim/7.png", "label": "Thiết kế không gian nội thất" },
-            { "id": "shot-8", "src": "/images/enjibim/8.png", "label": "Giao diện thiết kế và trực quan hóa" },
-            { "id": "shot-interior-dining", "src": "/images/enjibim/interior-dining-living.jpg", "label": "Phối cảnh nội thất phòng ăn và phòng khách" },
-            { "id": "shot-interior-lounge", "src": "/images/enjibim/interior-wood-lounge.jpg", "label": "Không gian phòng khách ốp gỗ hiện đại" }
+            { "id": "shot-7", "src": "/images/enjibim/7.png", "label": "Thiết kế không gian nội thất", "credit": "" },
+            { "id": "shot-8", "src": "/images/enjibim/8.png", "label": "Giao diện thiết kế và trực quan hóa", "credit": "" },
+            {
+              "id": "shot-interior-dining",
+              "src": "/images/enjibim/interior-dining-living.jpg",
+              "label": "Phối cảnh nội thất phòng ăn và phòng khách",
+              "credit": "Ảnh minh họa"
+            },
+            {
+              "id": "shot-interior-lounge",
+              "src": "/images/enjibim/interior-wood-lounge.jpg",
+              "label": "Không gian phòng khách ốp gỗ hiện đại",
+              "credit": "Ảnh minh họa"
+            }
           ]
         },
         {
@@ -142,8 +156,8 @@
           "title": "Triển khai hồ sơ kỹ thuật",
           "desc": "Tổ chức mặt bằng, mặt đứng, mặt cắt và hồ sơ bản vẽ.",
           "shots": [
-            { "id": "shot-9", "src": "/images/enjibim/9.png", "label": "Hồ sơ bản vẽ và quản lý lớp" },
-            { "id": "shot-6-doc", "src": "/images/enjibim/6.png", "label": "Thiết lập thông số kỹ thuật" }
+            { "id": "shot-9", "src": "/images/enjibim/9.png", "label": "Hồ sơ bản vẽ và quản lý lớp", "credit": "" },
+            { "id": "shot-6-doc", "src": "/images/enjibim/6.png", "label": "Thiết lập thông số kỹ thuật", "credit": "" }
           ]
         },
         {
@@ -151,9 +165,14 @@
           "title": "Trực quan hóa thiết kế",
           "desc": "Thể hiện phương án bằng hình ảnh trực quan, dễ dàng trao đổi trong quá trình thiết kế.",
           "shots": [
-            { "id": "shot-5", "src": "/images/enjibim/5.png", "label": "Hiển thị và kiểm tra mô hình" },
-            { "id": "shot-10-vis", "src": "/images/enjibim/10.png", "label": "Mặt bằng và phối cảnh nội thất" },
-            { "id": "shot-vis-workstation", "src": "/images/enjibim/vis-workstation-3d.jpg", "label": "Trình diễn mô hình 3D trên máy trạm thiết kế" }
+            { "id": "shot-5", "src": "/images/enjibim/5.png", "label": "Hiển thị và kiểm tra mô hình", "credit": "" },
+            { "id": "shot-10-vis", "src": "/images/enjibim/10.png", "label": "Mặt bằng và phối cảnh nội thất", "credit": "" },
+            {
+              "id": "shot-vis-workstation",
+              "src": "/images/enjibim/vis-workstation-3d.jpg",
+              "label": "Trình diễn mô hình 3D trên máy trạm thiết kế",
+              "credit": "Ảnh minh họa"
+            }
           ]
         }
       ]
@@ -251,6 +270,7 @@
       "needs": [
         "Tư vấn bản quyền",
         "Demo sản phẩm",
+        "Đăng ký dùng thử",
         "Hỗ trợ kỹ thuật"
       ],
       "consentText": "Tôi đồng ý cung cấp thông tin để được liên hệ hỗ trợ.",

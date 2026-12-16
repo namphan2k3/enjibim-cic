@@ -5,6 +5,7 @@ import type { UiCopy } from '../content/uiCopy';
 export interface LightboxShot {
   src: string;
   label: string;
+  credit?: string;
 }
 
 export interface ImageLightboxProps {
@@ -52,7 +53,10 @@ export function ImageLightbox({ items, pos, ui, onStep, onClose }: ImageLightbox
       }}
     >
       <div className="enji-lightbox-head">
-        <strong id="enjiLightTitle">{active ? active.label : ''}</strong>
+        <div className="enji-lightbox-titlewrap">
+          <strong id="enjiLightTitle">{active ? active.label : ''}</strong>
+          {active?.credit ? <span className="enji-lightbox-badge">{active.credit}</span> : null}
+        </div>
         <button
           type="button"
           id="enjiLightClose"

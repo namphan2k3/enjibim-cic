@@ -158,6 +158,18 @@ export function App({ initialLocale }: AppProps) {
 
       <Footer content={content} ui={ui} />
 
+      <button
+        type="button"
+        className="enji-fab-trial fx-btn fx-shine fx-pulse"
+        aria-label={ui.common.floatingTrialLabel}
+        title={ui.common.floatingTrialLabel}
+        onClick={() => setTrialOpen(true)}
+      >
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
+          <path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 14.5v1A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-1" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
       <MobileActionBar
         ui={ui}
         onOpenTrial={() => setTrialOpen(true)}
