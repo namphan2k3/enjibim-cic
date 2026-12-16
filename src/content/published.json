@@ -81,8 +81,8 @@
         ],
         "bgImage": "/images/hero-architecture.jpg",
         "bgAlt": "Công trình kiến trúc với đường nét uốn cong độc đáo",
-        "creditLabel": "Ảnh minh họa / Pexels",
-        "creditHref": "https://www.pexels.com/photo/geometric-museum-on-city-street-5845506/"
+        "creditLabel": "",
+        "creditHref": ""
       },
       "EXCHANGE": {
         "eyebrow": "KẾT NỐI DỮ LIỆU CAD & BIM",
@@ -106,7 +106,7 @@
           }
         ],
         "specNote": "Danh sách định dạng minh họa; phạm vi hỗ trợ thực tế cần được xác nhận theo phiên bản enjiBIM.",
-        "replayLabel": "Xem lại hiệu ứng",
+        "replayLabel": "",
         "diagramAriaLabel": "Sơ đồ định dạng dữ liệu CAD và BIM tham chiếu",
         "nodes": [
           {
@@ -432,8 +432,8 @@
         "titleLine2": "quy trình BIM của bạn?",
         "subtitle": "Đăng ký để được tư vấn sản phẩm, trải nghiệm và hỗ trợ kỹ thuật phù hợp với công việc.",
         "bgImage": "/images/contact-architecture.jpg",
-        "creditLabel": "Ảnh minh họa / Pexels",
-        "creditHref": "https://www.pexels.com/photo/guggenheim-museum-28286847/",
+        "creditLabel": "",
+        "creditHref": "",
         "formTitle": "Đăng ký tư vấn / hỗ trợ kỹ thuật",
         "formHint": "Thông tin có dấu * là bắt buộc.",
         "needs": [

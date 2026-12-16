@@ -19,6 +19,12 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 13:52] – UI Cleanup: Gỡ dòng nguồn `"Ảnh minh họa / Pexels ↗"` & nút `"↻ Xem lại hiệu ứng"`
+- **Mục tiêu phiên:** Bỏ chữ `"Ảnh minh họa / Pexels ↗"` ở cuối ảnh Hero/Contact và ẩn nút `"↻ Xem lại hiệu ứng"` dưới sơ đồ trao đổi dữ liệu.
+- **Các tệp tạo mới / chỉnh sửa chính:** `src/content/defaults.vi.json` (`HERO.creditLabel/Href: ""`, `CONTACT.creditLabel/Href: ""`, `EXCHANGE.replayLabel: ""`), `src/content/published.json`, `src/components/DataFlowDiagram.tsx` (không render `.flow-replay` khi `replayLabel` rỗng), `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Browser Check & Git):** `npm run build` & `npm run ci:gate` PASS; Chrome DevTools xác nhận `.hero-credit`, `.contact-credit`, `.flow-replay` đều `0`, không còn chữ `Pexels`, **0 lỗi console**, **0 tràn ngang**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:** Giữ `vite preview` chạy tại `http://127.0.0.1:4175/`.
+
 ## [2026-12-16 13:42] – One-Time Ticket Guard: Hủy vé trang cảm ơn sau khi rời trang & siết `reader.html` preview
 - **Mục tiêu phiên:**
   - Khắc phục việc cùng một tab sau khi gửi form vẫn còn session 30 phút nên gõ lại URL `/cam-on/**` vẫn vào lại được; chuyển sang cơ chế vé dùng 1 lần (`pagehide` + xóa sạch khi về `/`) và siết `ReaderApp.tsx` chỉ mở `?cms-preview=1` bên trong iframe.

@@ -239,14 +239,16 @@ export function DataFlowDiagram({
         })}
       </svg>
 
-      <button
-        className="flow-replay"
-        type="button"
-        aria-label={replayLabel}
-        onClick={playAnimation}
-      >
-        <span aria-hidden="true">↻</span> {replayLabel}
-      </button>
+      {replayLabel.trim() ? (
+        <button
+          className="flow-replay"
+          type="button"
+          aria-label={replayLabel}
+          onClick={playAnimation}
+        >
+          <span aria-hidden="true">↻</span> {replayLabel}
+        </button>
+      ) : null}
     </div>
   );
 }
