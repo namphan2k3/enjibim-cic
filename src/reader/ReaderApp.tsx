@@ -137,7 +137,8 @@ export function ReaderApp() {
   useEffect(() => {
     const isPreview =
       typeof window !== 'undefined' &&
-      new URLSearchParams(window.location.search).get('cms-preview') === '1';
+      new URLSearchParams(window.location.search).get('cms-preview') === '1' &&
+      window.self !== window.top;
     setPreviewMode(isPreview);
     setAllowed(isPreview || hasManualAccessSession());
     if (!isPreview) return;

@@ -4,6 +4,7 @@ import { getThankYouCopy } from '../content/thankYouCopy';
 import { getUiCopy } from '../content/uiCopy';
 import {
   claimLeadConversionTracking,
+  clearFormThanksSession,
   grantManualAccessSession,
   readFormThanksSession,
   type FormThanksSession,
@@ -61,10 +62,15 @@ export function ThankYouApp() {
       document.title = variant.documentTitle;
     }
 
+    let cleanupLeave: (() => void) | undefined;
     if (session && !previewMode) {
       if (formType === 'trial' || formType === 'support-doc') {
         grantManualAccessSession();
       }
+      const onLeave = () => clearFormThanksSession(formType);
+      window.addEventListener('pagehide', onLeave);
+      cleanupLeave = () => window.removeEventListener('pagehide', onLeave);
+
       const submissionId = session.submissionId || '';
       if (claimLeadConversionTracking(formType, submissionId)) {
         const detail = {
@@ -85,7 +91,7 @@ export function ThankYouApp() {
       }
     }
 
-    if (!previewMode) return;
+    if (!previewMode) return cleanupLeave;
     const allowedOrigins = String(import.meta.env.VITE_CMS_PREVIEW_ORIGINS || '')
       .split(',')
       .map((s) => s.trim())
@@ -100,7 +106,10 @@ export function ThankYouApp() {
     };
     window.addEventListener('message', onMessage);
     window.parent?.postMessage({ type: 'cic-preview-ready' }, '*');
-    return () => window.removeEventListener('message', onMessage);
+    return () => {
+      cleanupLeave?.();
+      window.removeEventListener('message', onMessage);
+    };
   }, [authorized, formType, previewMode, session, variant.documentTitle, variant.gateCtaHref]);
 
   const gateEyebrow = formType === 'trial' ? content.TRIAL_MODAL.eyebrow : variant.gateEyebrow;

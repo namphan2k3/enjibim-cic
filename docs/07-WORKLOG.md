@@ -19,6 +19,21 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 13:42] – One-Time Ticket Guard: Hủy vé trang cảm ơn sau khi rời trang & siết `reader.html` preview
+- **Mục tiêu phiên:**
+  - Khắc phục việc cùng một tab sau khi gửi form vẫn còn session 30 phút nên gõ lại URL `/cam-on/**` vẫn vào lại được; chuyển sang cơ chế vé dùng 1 lần (`pagehide` + xóa sạch khi về `/`) và siết `ReaderApp.tsx` chỉ mở `?cms-preview=1` bên trong iframe.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/services/leadService.ts`: thêm `clearFormThanksSession` & `clearAllFormThanksSessions`.
+  - `src/thank-you/ThankYouApp.tsx`: hủy vé `formType` qua sự kiện `pagehide` khi người dùng rời/reload trang cảm ơn.
+  - `src/App.tsx`: xóa sạch mọi vé cảm ơn còn sót khi mount hoặc `pageshow` tại `/`.
+  - `src/reader/ReaderApp.tsx`: thêm điều kiện `window.self !== window.top` cho `?cms-preview=1`.
+  - `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Same-Tab Security Test & Git):**
+  - `npm run build` & `npm run ci:gate`: PASS (`secret-scan` 0, `tsc` 0, `test:cms-build` 4/4, `governance.test.mjs` 7/7 gồm `ReaderApp.tsx <= 450` dòng, `preflight` 0 blocker).
+  - Chrome DevTools trên `http://127.0.0.1:4175/`: `/reader.html?cms-preview=1` trực tiếp bị `ReaderGate` chặn (`pageSheets: 0`); gửi `#lead` sang `/cam-on/tu-van/` thành công, quay lại `/` rồi truy cập thẳng `/cam-on/tu-van/` trong **cùng tab** bị đẩy ngay về `/#contact`, **0 lỗi console**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` chạy tại `http://127.0.0.1:4175/` để người dùng test.
+
 ## [2026-12-16 13:28] – Security & Conversion Integrity: Chặn truy cập thẳng URL `/cam-on/**` & chống trùng đếm lead
 - **Mục tiêu phiên:**
   - Bảo đảm các trang cảm ơn (`/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/`) không thể truy cập hoặc giả mạo trực tiếp qua URL, đồng thời chống bắn trùng sự kiện đo chuyển đổi khi F5.

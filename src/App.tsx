@@ -6,6 +6,7 @@ import {
 } from './content/cms-runtime';
 import { getUiCopy, type Locale } from './content/uiCopy';
 import { startScrollReveal } from './lib/motion';
+import { clearAllFormThanksSessions } from './services/leadService';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ExchangeSection } from './components/ExchangeSection';
@@ -76,6 +77,12 @@ export function App({ initialLocale }: AppProps) {
   }, [locale]);
 
   useEffect(() => startScrollReveal(), []);
+
+  useEffect(() => {
+    clearAllFormThanksSessions();
+    window.addEventListener('pageshow', clearAllFormThanksSessions);
+    return () => window.removeEventListener('pageshow', clearAllFormThanksSessions);
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

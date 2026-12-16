@@ -198,6 +198,26 @@ export function readFormThanksSession(formType: FormThanksType): FormThanksSessi
   }
 }
 
+export function clearFormThanksSession(formType: FormThanksType): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(getThanksStorageKey(formType));
+  } catch {
+    /* noop */
+  }
+}
+
+export function clearAllFormThanksSessions(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.removeItem(CONSULTATION_THANKS_KEY);
+    window.sessionStorage.removeItem(TRIAL_THANKS_KEY);
+    window.sessionStorage.removeItem(SUPPORT_DOC_THANKS_KEY);
+  } catch {
+    /* noop */
+  }
+}
+
 export function claimLeadConversionTracking(
   formType: FormThanksType,
   submissionId: string,
