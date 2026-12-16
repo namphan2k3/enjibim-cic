@@ -153,6 +153,7 @@ export function App({ initialLocale }: AppProps) {
           onSelectSupportNeed={setSelectedNeed}
         />
         <VersionsSection content={content} />
+        <FaqSection content={content} onOpenTrial={() => setTrialOpen(true)} />
         <ContactSection
           content={content}
           ui={ui}
@@ -160,7 +161,6 @@ export function App({ initialLocale }: AppProps) {
           onChangeNeed={setSelectedNeed}
           previewMode={previewMode}
         />
-        <FaqSection content={content} onOpenTrial={() => setTrialOpen(true)} />
       </main>
 
       <Footer content={content} ui={ui} />

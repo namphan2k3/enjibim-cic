@@ -26,8 +26,8 @@
         { "id": "products", "label": "Sản phẩm", "href": "#products" },
         { "id": "support", "label": "Trung tâm hỗ trợ", "href": "#support" },
         { "id": "versions", "label": "Phiên bản", "href": "#versions" },
-        { "id": "contact", "label": "Liên hệ", "href": "#contact" },
-        { "id": "faq", "label": "FAQ", "href": "#faq" }
+        { "id": "faq", "label": "FAQ", "href": "#faq" },
+        { "id": "contact", "label": "Liên hệ", "href": "#contact" }
       ],
       "ctaLabel": "Đăng ký tư vấn",
       "ctaHref": "#contact"

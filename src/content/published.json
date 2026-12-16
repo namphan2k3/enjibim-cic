@@ -54,14 +54,14 @@
             "href": "#versions"
           },
           {
-            "id": "contact",
-            "label": "Liên hệ",
-            "href": "#contact"
-          },
-          {
             "id": "faq",
             "label": "FAQ",
             "href": "#faq"
+          },
+          {
+            "id": "contact",
+            "label": "Liên hệ",
+            "href": "#contact"
           }
         ],
         "ctaLabel": "Đăng ký tư vấn",

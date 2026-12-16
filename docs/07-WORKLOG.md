@@ -19,6 +19,12 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 16:00] – Layout & Nav Order: Đưa `FAQ` lên trước form `Liên hệ`
+- **Mục tiêu phiên:** Đặt khối câu hỏi thường gặp `#faq` ngay trước form tư vấn `#contact` và đồng bộ thứ tự `... → Phiên bản → FAQ → Liên hệ` trên thanh điều hướng.
+- **Các tệp tạo mới / chỉnh sửa chính:** `src/App.tsx`, `src/content/defaults.vi.json`, `src/content/published.json`, `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Browser Check & Git):** `npm run build` & `npm run ci:gate` PASS; Chrome DevTools xác nhận `faqBeforeContact: true` (`faqTop < contactTop`), `#nav` theo đúng thứ tự kết thúc bằng `Phiên bản → FAQ → Liên hệ`, **0 lỗi console**, **0 tràn ngang**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:** Giữ `vite preview` chạy tại `http://127.0.0.1:4175/`.
+
 ## [2026-12-16 14:56] – UI Cleanup: Ẩn nút download/dùng thử nổi `.enji-fab-trial`
 - **Mục tiêu phiên:** Gỡ nút download/dùng thử nổi góc dưới-trái khỏi landing page và dọn CSS + copy key không dùng.
 - **Các tệp tạo mới / chỉnh sửa chính:** `src/App.tsx`, `src/styles/landing.css`, `src/content/uiCopy.ts`, `docs/07-WORKLOG.md`.
