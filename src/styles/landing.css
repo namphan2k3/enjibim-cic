@@ -2447,54 +2447,6 @@ dialog button {
   }
 }
 
-/* Desktop Floating Trial Button */
-.enji-fab-trial {
-  position: fixed;
-  left: 22px;
-  bottom: 24px;
-  z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  padding: 0;
-  border-radius: 50%;
-  border: 0;
-  background: var(--orange);
-  color: #fff;
-  cursor: pointer;
-  box-shadow: 0 10px 26px rgba(247, 94, 28, 0.34);
-}
-
-.enji-fab-trial:hover {
-  background: #d94e13;
-}
-
-.enji-fab-trial svg {
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
-}
-
-.fx-pulse {
-  animation: fx-pulse 2.6s ease-in-out infinite;
-}
-
-@keyframes fx-pulse {
-  0%,
-  100% {
-    box-shadow:
-      0 10px 26px rgba(247, 94, 28, 0.34),
-      0 0 0 0 rgba(247, 94, 28, 0.32);
-  }
-  50% {
-    box-shadow:
-      0 12px 28px rgba(247, 94, 28, 0.42),
-      0 0 0 8px rgba(247, 94, 28, 0);
-  }
-}
-
 /* Mobile Sticky Action Bar */
 .enji-mobile-bar {
   display: none;
@@ -2532,9 +2484,6 @@ dialog button {
 }
 
 @media (max-width: 960px) {
-  .enji-fab-trial {
-    display: none;
-  }
   .enji-mobile-bar {
     display: block;
     position: fixed;
@@ -2594,7 +2543,6 @@ dialog button {
     display: none !important;
   }
   .fx-drop,
-  .fx-pulse,
   .navlinks.open {
     animation: none !important;
   }

@@ -12,7 +12,6 @@ export interface UiCopy {
     mobileDocsLabel: string;
     mobileTrialLabel: string;
     mobileBarAriaLabel: string;
-    floatingTrialLabel: string;
     closeLabel: string;
     submittingLabel: string;
     requiredHintError: string;
@@ -119,7 +118,6 @@ const UI_COPY_BY_LOCALE: Record<Locale, UiCopy> = {
       mobileDocsLabel: 'Tài liệu',
       mobileTrialLabel: 'Dùng thử',
       mobileBarAriaLabel: 'Thao tác nhanh',
-      floatingTrialLabel: 'Dùng thử 30 ngày',
       closeLabel: 'Đóng',
       submittingLabel: 'Đang gửi thông tin…',
       requiredHintError: 'Vui lòng điền đầy đủ các trường bắt buộc.',

@@ -19,6 +19,12 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 14:56] – UI Cleanup: Ẩn nút download/dùng thử nổi `.enji-fab-trial`
+- **Mục tiêu phiên:** Gỡ nút download/dùng thử nổi góc dưới-trái khỏi landing page và dọn CSS + copy key không dùng.
+- **Các tệp tạo mới / chỉnh sửa chính:** `src/App.tsx`, `src/styles/landing.css`, `src/content/uiCopy.ts`, `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Browser Check & Git):** `npm run build` & `npm run ci:gate` PASS; Chrome DevTools xác nhận `.enji-fab-trial` không còn trong DOM (`fabPresent: false`), **0 lỗi console**, **0 tràn ngang**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:** Giữ `vite preview` chạy tại `http://127.0.0.1:4175/`.
+
 ## [2026-12-16 13:52] – UI Cleanup: Gỡ dòng nguồn `"Ảnh minh họa / Pexels ↗"` & nút `"↻ Xem lại hiệu ứng"`
 - **Mục tiêu phiên:** Bỏ chữ `"Ảnh minh họa / Pexels ↗"` ở cuối ảnh Hero/Contact và ẩn nút `"↻ Xem lại hiệu ứng"` dưới sơ đồ trao đổi dữ liệu.
 - **Các tệp tạo mới / chỉnh sửa chính:** `src/content/defaults.vi.json` (`HERO.creditLabel/Href: ""`, `CONTACT.creditLabel/Href: ""`, `EXCHANGE.replayLabel: ""`), `src/content/published.json`, `src/components/DataFlowDiagram.tsx` (không render `.flow-replay` khi `replayLabel` rỗng), `docs/07-WORKLOG.md`.
