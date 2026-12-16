@@ -19,6 +19,12 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 11:43] – UI Polish: Tăng nhẹ kích thước nút nổi góc trái (`60×60px`)
+- **Mục tiêu phiên:** Tăng nhẹ kích thước nút tròn dùng thử `.enji-fab-trial` từ `52×52px` lên `60×60px` (icon `26×26px`) để dễ quan sát và bấm hơn trên desktop.
+- **Các tệp tạo mới / chỉnh sửa chính:** `src/styles/landing.css`, `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Browser Check & Git):** `npm run build` & `npm run ci:gate` PASS; Chrome DevTools đo đúng `60×60px` (`left: 22`), `0` lỗi console, `0` tràn ngang; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:** Giữ `vite preview` tại `http://127.0.0.1:4175/` để người dùng kiểm tra.
+
 ## [2026-12-16 11:40] – UI Cleanup: Đưa nút nổi dùng thử sang góc trái dạng icon tối giản & bỏ mục Dùng thử khỏi menu
 - **Mục tiêu phiên:**
   - Chuyển `.enji-fab-trial` sang góc dưới-trái (`left: 22px; bottom: 24px;`) dạng nút tròn tối giản chỉ gồm icon (`52×52px`, có `title`/`aria-label`), đồng thời bỏ mục `"Dùng thử"` khỏi thanh điều hướng `NAV.items`.

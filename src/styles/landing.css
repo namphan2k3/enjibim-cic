@@ -2432,8 +2432,8 @@ dialog button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 60px;
+  height: 60px;
   padding: 0;
   border-radius: 50%;
   border: 0;
@@ -2448,8 +2448,8 @@ dialog button {
 }
 
 .enji-fab-trial svg {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
 }
 
