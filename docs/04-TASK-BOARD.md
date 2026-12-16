@@ -66,7 +66,7 @@
 
 ## Phase 5: Lớp API Proxy, Tích Hợp CIC ERP & Cổng `ci:gate`
 - [ ] ⬜ Triển khai `shared/server-request.js`, `api/_proxy.js` (`ENJIBIM_LEAD_SECRET`, `ipHash`, `LEAD_ACCEPTING` gate).
-- [ ] ⬜ Triển khai `api/consultation.js`, `api/trial.js`, `api/support-doc.js` (tự động thay thế fallback test cục bộ trong `vite.config.ts`).
+- [ ] ⬜ Triển khai `api/consultation.js`, `api/trial.js`, `api/support-doc.js` (tự động thay thế fallback test cục bộ trong `vite.config.ts` và gỡ fallback `404/405/501` trên non-`enjibim.vn` trong `src/services/leadService.ts`).
 - [ ] ⬜ Rà soát hành vi `handleOpenManual` trong `src/App.tsx` trước Go-Live (hiện tại luôn mở `#docdialog` để phục vụ test form tài liệu → `/cam-on/tai-lieu/` → `/reader.html`; trên production cân nhắc bật lại bypass `hasManualAccessSession()` nếu muốn người dùng đã điền form mở thẳng `/reader.html`).
 - [ ] ⬜ Soạn SQL mẫu bàn giao ERP trong `docs/erp/` (`01_enjibim_asset_and_forms.sql`, `02_enjibim_release_targets.sql`).
 - [ ] ⬜ Viết test suite `tests/` (`proxy.test.mjs`, `server.test.mjs`, `release-worker.test.mjs`, `helpers.mjs`).

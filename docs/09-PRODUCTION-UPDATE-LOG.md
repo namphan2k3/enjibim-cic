@@ -35,9 +35,10 @@
 - **Phạm vi thay đổi:**
   - `scripts/prerender.mjs` & `scripts/preflight-release.mjs`: mở rộng prerender và kiểm tra `noindex,nofollow` cho `dist/cam-on/index.html`, `dist/cam-on/dung-thu/index.html`, `dist/cam-on/tu-van/index.html`, `dist/cam-on/tai-lieu/index.html` (tất cả tiếp tục loại trừ khỏi `sitemap.xml` và chặn trong `robots.txt`).
   - `vite.config.ts`: rewrite các đường dẫn `/cam-on/**` trong dev/preview và bổ sung fallback nhận POST JSON trả mã `TEST-*` chỉ kích hoạt ở Vite dev/preview khi chưa có `api/*.js` (không ảnh hưởng `deploy/viettel/server.mjs` hay cơ chế `LEAD_ACCEPTING` trên production).
+  - `src/services/leadService.ts`: bổ sung fallback test cho host preview tĩnh ngoài `enjibim.vn` (Vercel / static server) khi `POST /api/*` trả `404/405/501` không phải JSON trước khi Phase 5 kích hoạt `api/*.js` (tự động vô hiệu hóa hoàn toàn trên `(^|\.)enjibim\.vn$` và khi API trả JSON).
   - `src/App.tsx`: `handleOpenManual` luôn mở `#docdialog` để hỗ trợ kiểm thử trọn vẹn luồng điền form → `/cam-on/tai-lieu/` → `/reader.html` trước Go-Live.
 - **Lưu ý bắt buộc khi triển khai Phase 5 & Phase 6 (Production):**
-  1. Bổ sung đầy đủ `api/_proxy.js` + `api/{consultation,trial,support-doc}.js` với chữ ký HMAC-SHA256 và cổng `LEAD_ACCEPTING` để thay thế hoàn toàn fallback test cục bộ của Vite.
+  1. Bổ sung đầy đủ `api/_proxy.js` + `api/{consultation,trial,support-doc}.js` với chữ ký HMAC-SHA256 và cổng `LEAD_ACCEPTING`, đồng thời gỡ fallback test cục bộ ở `vite.config.ts` và `src/services/leadService.ts`.
   2. Rà soát lại `handleOpenManual` trong `src/App.tsx` (bật lại bypass `hasManualAccessSession()` nếu muốn người dùng đã điền form mở thẳng `/reader.html`).
   3. Cập nhật `deploy/viettel/server.mjs` (Phase 6) rewrite đủ `/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/` kèm `X-Robots-Tag: noindex, nofollow`.
 - **Biến môi trường (`/etc/cic-enjibim-<env>.env` / ERP):** Không đổi.

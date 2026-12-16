@@ -19,6 +19,18 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 13:22] – Form Test Fix: Mở fallback chuyển trang cảm ơn khi chạy trên host preview tĩnh (Vercel) trước Phase 5
+- **Mục tiêu phiên:**
+  - Khắc phục tình trạng điền & gửi form trên host preview tĩnh (như Vercel khi chưa triển khai `api/*.js` ở Phase 5) bị nhận `404`/`405` non-JSON và không điều hướng sang `/cam-on/**`.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/services/leadService.ts`: trong `postJson`, nếu host KHÔNG thuộc `(^|\.)enjibim\.vn$` và `POST /api/*` trả `404`/`405`/`501` không phải JSON (`!contentType.includes('application/json')`), trả `{ ok: true, submissionId: 'TEST-...' }` để lưu session và chuyển trang cảm ơn bình thường.
+  - `docs/04-TASK-BOARD.md`, `docs/09-PRODUCTION-UPDATE-LOG.md`, `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Browser E2E & Git):**
+  - `npm run build` & `npm run ci:gate`: PASS (`secret-scan` 0, `tsc` 0, `test:cms-build` 4/4, `governance.test.mjs` 7/7, `preflight` 0 blocker).
+  - Test E2E trên `http://127.0.0.1:4175/`: cả submit chuẩn qua Vite preview (`#lead` → `/cam-on/tu-van/`) và submit mô phỏng `404 text/html` như static host (`#trialdialog` → `/cam-on/dung-thu/` với mã `TEST-`) đều chuyển trang thành công, **0 lỗi console**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` chạy tại `http://127.0.0.1:4175/` để người dùng kiểm tra trước khi triển khai Phase 5.
+
 ## [2026-12-16 11:46] – Navigation: Bổ sung đủ `Phiên bản`, `Liên hệ`, `FAQ` vào menu theo đúng thứ tự trang
 - **Mục tiêu phiên:**
   - Thêm 3 mục còn lại (`Phiên bản`, `Liên hệ`, `FAQ`) vào `NAV.items` theo đúng thứ tự từ trên xuống của các section trên trang (`Tương thích` → `Tổng quan` → `Ứng dụng` → `Sản phẩm` → `Trung tâm hỗ trợ` → `Phiên bản` → `Liên hệ` → `FAQ`), giữ thanh menu desktop 1 dòng gọn ở cả `1440×900` và `1024×768`.

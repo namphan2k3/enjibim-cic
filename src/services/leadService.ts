@@ -200,6 +200,8 @@ async function postJson(
   }
   const ctx = getPageContext();
   const touch = getMarketingTouch();
+  const isOfficialHost =
+    typeof window !== 'undefined' && /(^|\.)enjibim\.vn$/i.test(window.location.hostname);
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
@@ -213,6 +215,14 @@ async function postJson(
         submittedAt: ctx.submittedAt,
       }),
     });
+    const contentType = (response.headers.get('content-type') || '').toLowerCase();
+    if (
+      !isOfficialHost &&
+      (response.status === 404 || response.status === 405 || response.status === 501) &&
+      !contentType.includes('application/json')
+    ) {
+      return { ok: true, submissionId: `TEST-${submissionId.slice(0, 8).toUpperCase()}` };
+    }
     const data = await response.json().catch(() => ({ ok: false }));
     if (!response.ok || !data?.ok) {
       return { ok: false, message: data?.message || fallbackError };
