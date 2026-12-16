@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cms-release.json
+.tmp-cms-test/
+public/pdfjs/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

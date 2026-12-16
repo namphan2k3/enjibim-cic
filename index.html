@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          d.classList.add('fx-on');
+          setTimeout(function () {
+            if (!window.__enjiFx) d.classList.remove('fx-on');
+          }, 3500);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon-enjibim.svg" />
+    <title>enjiBIM | Thiết kế BIM từ ý tưởng đến hồ sơ</title>
+    <meta
+      name="description"
+      content="enjiBIM – giải pháp thiết kế BIM, mô hình hóa và triển khai hồ sơ công trình. Trung tâm hỗ trợ, tài liệu và hướng dẫn sử dụng."
+    />
+  </head>
+  <body class="bg-white text-ink font-sans antialiased selection:bg-brand-500 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

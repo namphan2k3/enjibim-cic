@@ -1,0 +1,37 @@
+{
+  "name": "cic-enjibim-landing",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "postinstall": "node scripts/copy-pdfjs.mjs",
+    "copy:pdfjs": "node scripts/copy-pdfjs.mjs",
+    "dev": "vite",
+    "build": "node scripts/copy-pdfjs.mjs && node scripts/prepare-content.mjs && tsc --noEmit && vite build && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "security:secrets": "node scripts/secret-scan.mjs",
+    "test:cms-build": "node scripts/verify-cms-build.mjs",
+    "test:runtime": "node --test tests/*.test.mjs",
+    "preflight": "node scripts/preflight-release.mjs",
+    "ci:gate": "node scripts/secret-scan.mjs && tsc --noEmit && npm run test:cms-build && npm run test:runtime && npm run preflight"
+  },
+  "dependencies": {
+    "lucide-react": "^0.577.0",
+    "pdfjs-dist": "4.10.38",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "0.25.12",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.7"
+  }
+}

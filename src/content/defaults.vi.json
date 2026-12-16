@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "template": "enjibim-v1",
+  "content": {
+    "SEO": {
+      "title": "enjiBIM | Thiết kế BIM từ ý tưởng đến hồ sơ",
+      "description": "enjiBIM – giải pháp thiết kế BIM, mô hình hóa và triển khai hồ sơ công trình. Trung tâm hỗ trợ, tài liệu và hướng dẫn sử dụng.",
+      "image": "/images/hero-architecture.jpg"
+    },
+    "BRAND": {
+      "product": "enjiBIM",
+      "company": "Công ty Cổ phần Công nghệ và Tư vấn CIC",
+      "companyShort": "CIC – Công ty Cổ phần Công nghệ và Tư vấn CIC",
+      "websiteLabel": "www.cic.com.vn",
+      "websiteHref": "https://www.cic.com.vn/",
+      "logo": "/images/brand/logo-enjibim.svg",
+      "logoMark": "/images/brand/logo-enjibim.svg",
+      "adcIcon": "/enjiadc.ico",
+      "footerNote": "© Bản quyền thuộc Công ty Cổ phần Công nghệ và Tư vấn CIC"
+    },
+    "NAV": {
+      "items": [
+        { "id": "exchange", "label": "Tương thích", "href": "#exchange" },
+        { "id": "overview", "label": "Tổng quan", "href": "#overview" },
+        { "id": "features", "label": "Ứng dụng", "href": "#features" },
+        { "id": "trial", "label": "Dùng thử", "href": "#trialdialog" },
+        { "id": "products", "label": "Sản phẩm", "href": "#products" },
+        { "id": "support", "label": "Trung tâm hỗ trợ", "href": "#support" }
+      ],
+      "ctaLabel": "Đăng ký tư vấn",
+      "ctaHref": "#contact"
+    },
+    "HERO": {
+      "eyebrow": "GIẢI PHÁP THIẾT KẾ BIM",
+      "line1": "Thiết kế thông minh.",
+      "line2": "Kiến tạo chính xác.",
+      "description": "enjiBIM kết nối quy trình thiết kế công trình, từ ý tưởng, mô hình 3D đến triển khai hồ sơ kỹ thuật.",
+      "primaryCta": "Dùng thử miễn phí 30 ngày",
+      "secondaryCta": "Khám phá tính năng",
+      "topics": [
+        "Thiết kế kiến trúc",
+        "Mô hình hóa",
+        "Hồ sơ công trình"
+      ],
+      "bgImage": "/images/hero-architecture.jpg",
+      "bgAlt": "Công trình kiến trúc với đường nét uốn cong độc đáo",
+      "creditLabel": "Ảnh minh họa / Pexels",
+      "creditHref": "https://www.pexels.com/photo/geometric-museum-on-city-street-5845506/"
+    },
+    "EXCHANGE": {
+      "eyebrow": "KẾT NỐI DỮ LIỆU CAD & BIM",
+      "title": "Trao đổi dữ liệu linh hoạt,\nkết nối quy trình thiết kế",
+      "intro": "Khả năng tương thích với hơn 50 định dạng tệp, bao gồm Revit, SketchUp và CAD, giúp chia sẻ dữ liệu và phối hợp thuận lợi trong các dự án thiết kế.",
+      "groups": [
+        {
+          "id": "import",
+          "title": "Nhập dữ liệu",
+          "formats": "DWG, 3DS, SKP, FBX, IFC, RFA, RVT, PDF, JPG, PLY, E57, RCP…"
+        },
+        {
+          "id": "export",
+          "title": "Xuất dữ liệu",
+          "formats": "DWG, IFC, RVT, PDF, PDF3D, SKP, FBX, OBJ, JPG…"
+        },
+        {
+          "id": "link",
+          "title": "Định dạng liên kết",
+          "formats": "DWG, DXF, IFC, RVT, PDF, PLY, E57, RCP…"
+        }
+      ],
+      "specNote": "Danh sách định dạng minh họa; phạm vi hỗ trợ thực tế cần được xác nhận theo phiên bản enjiBIM.",
+      "replayLabel": "Xem lại hiệu ứng",
+      "diagramAriaLabel": "Sơ đồ định dạng dữ liệu CAD và BIM tham chiếu",
+      "nodes": [
+        { "id": "revit", "label": "Revit", "sublabel": "RVT / RFA" },
+        { "id": "sketchup", "label": "SketchUp", "sublabel": "SKP" },
+        { "id": "autocad", "label": "AutoCAD", "sublabel": "DWG / DXF" },
+        { "id": "buildingsmart", "label": "buildingSMART", "sublabel": "IFC" },
+        { "id": "3dsmax", "label": "3ds Max", "sublabel": "3DS / FBX" },
+        { "id": "wavefront", "label": "Wavefront", "sublabel": "OBJ" },
+        { "id": "cinema4d", "label": "Cinema 4D", "sublabel": "C4D / FBX" },
+        { "id": "pointcloud", "label": "Dữ liệu đám mây điểm", "sublabel": "PLY / E57 / RCP" },
+        { "id": "images", "label": "Hình ảnh", "sublabel": "PNG / JPG" },
+        { "id": "pdf", "label": "PDF", "sublabel": "PDF / PDF3D" },
+        { "id": "googleearth", "label": "Google Earth", "sublabel": "KMZ" },
+        { "id": "excel", "label": "Excel", "sublabel": "XLSX / XLS" },
+        { "id": "vrml", "label": "VRML", "sublabel": "WRL" },
+        { "id": "stl", "label": "Stereolithography", "sublabel": "STL" },
+        { "id": "artlantis", "label": "Artlantis", "sublabel": "ATL" },
+        { "id": "gbxml", "label": "Green Building", "sublabel": "gbXML" }
+      ]
+    },
+    "WORKFLOW_STRIP": {
+      "items": [
+        { "id": "arch", "code": "01", "title": "Thiết kế kiến trúc" },
+        { "id": "model3d", "code": "02", "title": "Mô hình 3D" },
+        { "id": "docs", "code": "03", "title": "Triển khai hồ sơ" },
+        { "id": "exchange", "code": "04", "title": "Trao đổi dữ liệu" }
+      ]
+    },
+    "OVERVIEW": {
+      "eyebrow": "Tổng quan",
+      "title": "Một quy trình thiết kế, nhiều khả năng ứng dụng",
+      "paragraphs": [
+        "enjiBIM được định vị là giải pháp dành cho kiến trúc sư và các đơn vị thiết kế công trình, hướng đến việc kết nối mô hình số với quy trình triển khai hồ sơ kỹ thuật.",
+        "Khám phá khả năng ứng dụng của enjiBIM, trải nghiệm phần mềm và tiếp cận các tài liệu hướng dẫn phục vụ công việc thiết kế."
+      ],
+      "imageId": "4",
+      "src": "/images/enjibim/4.png",
+      "alt": "Giao diện enjiBIM với mô hình công trình và cửa sổ thông tin",
+      "caption": "Giao diện và mô hình thiết kế thực tế trên enjiBIM"
+    },
+    "FEATURES": {
+      "eyebrow": "KHẢ NĂNG ỨNG DỤNG",
+      "title": "enjiBIM – Nâng cao hiệu quả thiết kế",
+      "subtitle": "Trải nghiệm giao diện thực tế của phần mềm qua từng nhóm ứng dụng. Chọn ảnh để xem chi tiết.",
+      "ctaLabel": "Yêu cầu demo",
+      "cards": [
+        {
+          "id": "architecture",
+          "title": "Thiết kế kiến trúc",
+          "desc": "Phát triển ý tưởng, tổ chức không gian và mô hình hóa công trình bằng các cấu kiện tham số.",
+          "shots": [
+            { "id": "shot-3", "src": "/images/enjibim/3.png", "label": "Mô hình kiến trúc 3D" },
+            { "id": "shot-6", "src": "/images/enjibim/6.png", "label": "Thông số cấu kiện" },
+            { "id": "shot-arch-concept", "src": "/images/enjibim/arch-concept-3d.jpg", "label": "Phối cảnh ngoại thất công trình kiến trúc" }
+          ]
+        },
+        {
+          "id": "interior",
+          "title": "Thiết kế nội thất",
+          "desc": "Bố trí không gian, vật liệu và nội thất theo phương án thiết kế.",
+          "shots": [
+            { "id": "shot-7", "src": "/images/enjibim/7.png", "label": "Thiết kế không gian nội thất" },
+            { "id": "shot-8", "src": "/images/enjibim/8.png", "label": "Giao diện thiết kế và trực quan hóa" },
+            { "id": "shot-interior-dining", "src": "/images/enjibim/interior-dining-living.jpg", "label": "Phối cảnh nội thất phòng ăn và phòng khách" },
+            { "id": "shot-interior-lounge", "src": "/images/enjibim/interior-wood-lounge.jpg", "label": "Không gian phòng khách ốp gỗ hiện đại" }
+          ]
+        },
+        {
+          "id": "documentation",
+          "title": "Triển khai hồ sơ kỹ thuật",
+          "desc": "Tổ chức mặt bằng, mặt đứng, mặt cắt và hồ sơ bản vẽ.",
+          "shots": [
+            { "id": "shot-9", "src": "/images/enjibim/9.png", "label": "Hồ sơ bản vẽ và quản lý lớp" },
+            { "id": "shot-6-doc", "src": "/images/enjibim/6.png", "label": "Thiết lập thông số kỹ thuật" }
+          ]
+        },
+        {
+          "id": "visualization",
+          "title": "Trực quan hóa thiết kế",
+          "desc": "Thể hiện phương án bằng hình ảnh trực quan, dễ dàng trao đổi trong quá trình thiết kế.",
+          "shots": [
+            { "id": "shot-5", "src": "/images/enjibim/5.png", "label": "Hiển thị và kiểm tra mô hình" },
+            { "id": "shot-10-vis", "src": "/images/enjibim/10.png", "label": "Mặt bằng và phối cảnh nội thất" },
+            { "id": "shot-vis-workstation", "src": "/images/enjibim/vis-workstation-3d.jpg", "label": "Trình diễn mô hình 3D trên máy trạm thiết kế" }
+          ]
+        }
+      ]
+    },
+    "ECOSYSTEM": {
+      "eyebrow": "HỆ SINH THÁI PHẦN MỀM enji",
+      "title": "Khám phá thêm sản phẩm",
+      "subtitle": "Lựa chọn phần mềm hoặc gói giải pháp phù hợp với nhu cầu thiết kế của bạn.",
+      "items": [
+        {
+          "id": "enjicad",
+          "name": "enjiCAD",
+          "logo": "/images/brand/logo-enjicad.png",
+          "desc": "Phần mềm CAD cho kỹ sư Việt, hỗ trợ thiết kế bản vẽ DWG/DXF với bản quyền vĩnh viễn.",
+          "href": "https://enjicad.vn/",
+          "linkLabel": "Tìm hiểu thêm",
+          "components": [],
+          "unavailableText": ""
+        },
+        {
+          "id": "enjiadc",
+          "name": "enjiADC",
+          "logo": "/enjiadc.ico",
+          "desc": "Gói phần mềm kết hợp enjiCAD và enjiBIM, phục vụ nhu cầu thiết kế CAD và mô hình hóa BIM.",
+          "href": "",
+          "linkLabel": "",
+          "components": ["enjiCAD", "enjiBIM"],
+          "unavailableText": "Trang giới thiệu đang cập nhật"
+        }
+      ]
+    },
+    "SUPPORT": {
+      "eyebrow": "Trung tâm hỗ trợ",
+      "title": "Tài liệu & video hướng dẫn enjiBIM",
+      "subtitle": "Đọc tài liệu hướng dẫn đầy đủ và xem video trực quan để làm chủ quy trình thiết kế với enjiBIM.",
+      "manualCard": {
+        "resourceId": "enjibim-manual",
+        "typeLabel": "TÀI LIỆU HƯỚNG DẪN",
+        "title": "Hướng dẫn sử dụng enjiBIM",
+        "description": "Đọc tài liệu hướng dẫn tổng hợp ngay trên trình duyệt, thuận tiện tra cứu trong quá trình thiết kế và thực hành. Bản trích: 16 trang, 1,7 MB.",
+        "ctaLabel": "Đăng ký đọc tài liệu online",
+        "bookKicker": "USER GUIDE",
+        "bookTitle": "Hướng dẫn\nsử dụng",
+        "bookFooter": "enjiBIM",
+        "badgeLabel": "PDF · Đọc thử 16 trang"
+      },
+      "videoCard": {
+        "typeLabel": "VIDEO HƯỚNG DẪN · XEM TRỰC TIẾP",
+        "title": "Video tổng quan enjiBIM",
+        "description": "Làm quen với phần mềm, các công cụ thiết kế và quy trình làm việc BIM qua video hướng dẫn. Xem ngay tại đây, không cần đăng ký.",
+        "placeholderTitle": "Video tổng quan enjiBIM",
+        "placeholderNote": "Video YouTube chính thức đang được cập nhật",
+        "youtubeEmbedUrl": ""
+      },
+      "shortcuts": [
+        { "id": "versions", "label": "Xem cập nhật phiên bản mới", "href": "#versions" },
+        { "id": "faq", "label": "Câu hỏi thường gặp", "href": "#faq" }
+      ],
+      "helpBanner": {
+        "title": "Cần hỗ trợ trực tiếp?",
+        "description": "Đội ngũ kỹ thuật sẵn sàng hỗ trợ bạn trong quá trình sử dụng enjiBIM.",
+        "ctaLabel": "Liên hệ hỗ trợ kỹ thuật",
+        "presetNeed": "Hỗ trợ kỹ thuật"
+      }
+    },
+    "VERSIONS": {
+      "eyebrow": "CẬP NHẬT PHIÊN BẢN",
+      "title": "Phiên bản mới của enjiBIM",
+      "subtitle": "Theo dõi những cải tiến về công nghệ, tính năng và hiệu suất thiết kế qua từng phiên bản.",
+      "items": [
+        {
+          "id": "v2027",
+          "year": "2027",
+          "eyebrow": "VERSION",
+          "badgeLabel": "Thông tin cập nhật",
+          "date": "2026-09-18",
+          "dateLabel": "18/09/2026 · Website CIC",
+          "title": "Những cải tiến nổi bật của nền tảng BIM 2027",
+          "summary": "Tìm hiểu khả năng kết nối bản vẽ CAD 2D và mô hình BIM 3D, đồng bộ hồ sơ kỹ thuật, trao đổi dữ liệu IFC và công cụ thiết kế nội thất chuyên sâu trên website CIC.",
+          "href": "https://www.cic.com.vn/gstarbim-2027%3A-giai-phap-bim-dot-pha-va-toi-uu-thiet-ke-trong-thoi-dai-cong-nghe-so-n1734.html",
+          "linkLabel": "Đọc bài viết trên CIC"
+        }
+      ]
+    },
+    "CONTACT": {
+      "eyebrow": "Kết nối với enjiBIM",
+      "titleLine1": "Sẵn sàng bắt đầu",
+      "titleLine2": "quy trình BIM của bạn?",
+      "subtitle": "Đăng ký để được tư vấn sản phẩm, trải nghiệm và hỗ trợ kỹ thuật phù hợp với công việc.",
+      "bgImage": "/images/contact-architecture.jpg",
+      "creditLabel": "Ảnh minh họa / Pexels",
+      "creditHref": "https://www.pexels.com/photo/guggenheim-museum-28286847/",
+      "formTitle": "Đăng ký tư vấn / hỗ trợ kỹ thuật",
+      "formHint": "Thông tin có dấu * là bắt buộc.",
+      "needs": [
+        "Tư vấn bản quyền",
+        "Demo sản phẩm",
+        "Hỗ trợ kỹ thuật"
+      ],
+      "consentText": "Tôi đồng ý cung cấp thông tin để được liên hệ hỗ trợ.",
+      "submitLabel": "Gửi đăng ký",
+      "successMessage": "Đã tiếp nhận thông tin đăng ký. Đội ngũ CIC sẽ liên hệ tư vấn và hỗ trợ bạn trong thời gian sớm nhất."
+    },
+    "FAQ": {
+      "eyebrow": "FAQ",
+      "title": "Câu hỏi thường gặp về enjiBIM",
+      "subtitle": "Thông tin dành cho khách hàng đang tìm hiểu và cân nhắc triển khai enjiBIM.",
+      "items": [
+        {
+          "id": "what-is-enjibim",
+          "question": "enjiBIM là gì và phù hợp với những ai?",
+          "answerBefore": "enjiBIM là giải pháp thiết kế BIM hướng đến kiến trúc sư, nhà thiết kế nội thất và các đơn vị tư vấn thiết kế công trình. Phần mềm hỗ trợ xây dựng mô hình, triển khai hồ sơ kỹ thuật và trình bày phương án thiết kế.",
+          "actionType": "none",
+          "actionLabel": "",
+          "answerAfter": ""
+        },
+        {
+          "id": "vs-cad-2d",
+          "question": "enjiBIM khác phần mềm CAD 2D như thế nào?",
+          "answerBefore": "Thay vì chỉ làm việc với đường nét trên bản vẽ, người dùng xây dựng mô hình bằng các đối tượng có thông tin như tường, cửa, sàn. Các mặt bằng, mặt đứng và mặt cắt liên quan được liên kết với mô hình, giúp hạn chế thao tác chỉnh sửa lặp lại.",
+          "actionType": "none",
+          "actionLabel": "",
+          "answerAfter": ""
+        },
+        {
+          "id": "import-dwg",
+          "question": "Có thể sử dụng bản vẽ CAD hiện có để triển khai BIM không?",
+          "answerBefore": "Có. Bạn có thể tận dụng bản vẽ DWG làm dữ liệu đầu vào để phát triển mô hình BIM, thay vì phải bắt đầu lại toàn bộ từ đầu. Khả năng chuyển đổi cụ thể phụ thuộc cấu trúc và chất lượng bản vẽ.",
+          "actionType": "none",
+          "actionLabel": "",
+          "answerAfter": ""
+        },
+        {
+          "id": "ifc-exchange",
+          "question": "enjiBIM có hỗ trợ trao đổi dữ liệu với các phần mềm BIM khác không?",
+          "answerBefore": "Phần mềm hỗ trợ quy trình trao đổi dữ liệu với các định dạng phổ biến như IFC và DWG. Bạn nên kiểm tra định dạng và phiên bản tương thích với bộ công cụ đang sử dụng trước khi triển khai dự án.",
+          "actionType": "none",
+          "actionLabel": "",
+          "answerAfter": ""
+        },
+        {
+          "id": "trial-before-buy",
+          "question": "Tôi có thể đăng ký dùng thử enjiBIM trước khi mua không?",
+          "answerBefore": "Bạn có thể ",
+          "actionType": "trial",
+          "actionLabel": "đăng ký dùng thử",
+          "answerAfter": " để trải nghiệm quy trình thiết kế, kiểm tra khả năng tương thích và đánh giá mức độ phù hợp với công việc thực tế. Đội ngũ CIC sẽ tư vấn điều kiện và thời hạn dùng thử."
+        },
+        {
+          "id": "licensing-support",
+          "question": "Chi phí bản quyền và chính sách hỗ trợ kỹ thuật enjiBIM như thế nào?",
+          "answerBefore": "CIC tư vấn phương án bản quyền phù hợp với nhu cầu sử dụng của cá nhân và doanh nghiệp, đồng thời hỗ trợ trong quá trình cài đặt và làm quen phần mềm. Vui lòng ",
+          "actionType": "contact",
+          "actionLabel": "đăng ký tư vấn",
+          "answerAfter": " để nhận báo giá và thông tin chính sách cụ thể."
+        }
+      ]
+    },
+    "FOOTER": {
+      "companyText": "CIC – Công ty Cổ phần Công nghệ và Tư vấn CIC",
+      "websiteLabel": "www.cic.com.vn",
+      "websiteHref": "https://www.cic.com.vn/",
+      "legalNote": "© Bản quyền thuộc Công ty Cổ phần Công nghệ và Tư vấn CIC"
+    },
+    "TRIAL_MODAL": {
+      "eyebrow": "TRẢI NGHIỆM enjiBIM",
+      "title": "Dùng thử miễn phí 30 ngày",
+      "formTitle": "Đăng ký dùng thử enjiBIM",
+      "formHint": "Thông tin có dấu * là bắt buộc.",
+      "jobTitles": [
+        "Kiến trúc sư",
+        "Kỹ sư",
+        "BIM Manager / BIM Coordinator",
+        "Quản lý / Lãnh đạo",
+        "Sinh viên / Giảng viên",
+        "Khác"
+      ],
+      "useCases": [
+        "Thiết kế kiến trúc",
+        "Thiết kế nội thất",
+        "Triển khai BIM / hồ sơ kỹ thuật",
+        "Học tập / Đào tạo",
+        "Khác"
+      ],
+      "consentText": "Tôi đồng ý cung cấp thông tin để được hỗ trợ dùng thử phần mềm enjiBIM.",
+      "submitLabel": "ĐĂNG KÝ DÙNG THỬ MIỄN PHÍ 30 NGÀY"
+    },
+    "TRIAL_THANKS": {
+      "eyebrow": "ĐĂNG KÝ DÙNG THỬ THÀNH CÔNG",
+      "title": "Cảm ơn bạn đã đăng ký dùng thử enjiBIM",
+      "subtitle": "Yêu cầu dùng thử miễn phí 30 ngày của bạn đã được ghi nhận trên hệ thống CIC.",
+      "pendingTitle": "Bộ cài enjiBIM đang được chuẩn bị gửi đến bạn",
+      "pendingMessage": "Đội ngũ kỹ thuật CIC đã tiếp nhận thông tin và sẽ liên hệ gửi bộ cài đặt cùng hướng dẫn kích hoạt qua email/điện thoại trong thời gian sớm nhất.",
+      "manualTitle": "Tài liệu hướng dẫn sử dụng enjiBIM",
+      "manualDesc": "Trong khi chờ cài đặt, bạn có thể đọc trước tài liệu hướng dẫn tổng quan enjiBIM ngay trên trình duyệt.",
+      "manualCtaLabel": "Mở trình đọc tài liệu online →",
+      "supportNote": "Cần hỗ trợ cài đặt hoặc tư vấn kỹ thuật? Liên hệ CIC qua website www.cic.com.vn hoặc mục Liên hệ trên trang chủ.",
+      "backHomeLabel": "← Quay về trang chủ enjiBIM",
+      "gateTitle": "Đăng ký dùng thử để tải bộ cài enjiBIM",
+      "gateMessage": "Vui lòng hoàn tất biểu mẫu đăng ký dùng thử miễn phí 30 ngày để nhận liên kết tải bộ cài và hỗ trợ kích hoạt.",
+      "gateCtaLabel": "Đến trang đăng ký dùng thử",
+      "installers": [
+        {
+          "id": "enjibim-2027-win64",
+          "label": "enjiBIM 2027 (Windows 64-bit)",
+          "os": "Windows 10 / 11 (64-bit)",
+          "version": "2027",
+          "fileName": "",
+          "fileSize": "",
+          "downloadUrl": "",
+          "requirements": "RAM tối thiểu 8 GB (khuyến nghị 16 GB+), card đồ họa rời hỗ trợ OpenGL/DirectX"
+        }
+      ]
+    },
+    "SUPPORT_MODAL": {
+      "eyebrow": "Trung tâm hỗ trợ",
+      "title": "Đăng ký đọc tài liệu enjiBIM",
+      "description": "Điền thông tin để mở trình đọc tài liệu hướng dẫn online và nhận hỗ trợ từ đội ngũ kỹ thuật CIC.",
+      "resources": [
+        {
+          "id": "enjibim-manual",
+          "category": "guide",
+          "label": "Hướng dẫn sử dụng enjiBIM"
+        }
+      ],
+      "userStatuses": [
+        "Đang tìm hiểu enjiBIM",
+        "Đang dùng thử",
+        "Đã sử dụng bản quyền",
+        "Khác"
+      ],
+      "consentText": "Tôi đồng ý cung cấp thông tin để được gửi tài liệu và hỗ trợ theo nhu cầu.",
+      "submitLabel": "ĐĂNG KÝ ĐỌC TÀI LIỆU"
+    },
+    "READER_CONFIG": {
+      "title": "Trình đọc tài liệu hướng dẫn",
+      "subtitle": "Bản đọc thử tiếng Anh · 16 trang · 1,7 MB",
+      "note": "",
+      "backLabel": "← Trung tâm hỗ trợ",
+      "pdfUrl": "/docs/enjibim-manual.pdf",
+      "pageCount": 16,
+      "originalPageOffset": 326,
+      "gateTitle": "Đọc tài liệu hướng dẫn",
+      "gateMessage": "Vui lòng đăng ký từ Trung tâm hỗ trợ để trải nghiệm trình đọc online.",
+      "gateCtaLabel": "Đến Trung tâm hỗ trợ",
+      "tocItems": [
+        { "id": "toc-general", "title": "Mục lục tổng quát", "page": 1, "topicY": 0 },
+        { "id": "toc-intro", "title": "Giới thiệu phần mềm", "page": 2, "topicY": 48 },
+        { "id": "toc-arch", "title": "Lợi ích thiết kế kiến trúc & nội thất", "page": 2, "topicY": 311 },
+        { "id": "toc-vis", "title": "Trực quan hóa và triển khai hồ sơ", "page": 3, "topicY": 321 },
+        { "id": "toc-sync", "title": "Hồ sơ kỹ thuật đồng bộ", "page": 4, "topicY": 81 },
+        { "id": "toc-workflow", "title": "Tổ chức dữ liệu và quy trình dự án", "page": 7, "topicY": 48 },
+        { "id": "toc-concepts", "title": "Các khái niệm BIM cơ bản", "page": 10, "topicY": 48 },
+        { "id": "toc-formats", "title": "Định dạng tệp và mô hình BIM", "page": 10, "topicY": 180 },
+        { "id": "toc-layers", "title": "Layers – Quản lý lớp", "page": 11, "topicY": 446 },
+        { "id": "toc-parametric", "title": "Cấu kiện tham số", "page": 12, "topicY": 496 },
+        { "id": "toc-styles", "title": "Styles – Kiểu đối tượng", "page": 14, "topicY": 48 },
+        { "id": "toc-axonometric", "title": "Axonometric & Perspective", "page": 15, "topicY": 82 }
+      ],
+      "chapters": [
+        { "id": "ch-1", "title": "1. What’s new", "page": 29 },
+        { "id": "ch-2", "title": "2. Learn BIM", "page": 323 },
+        { "id": "ch-3", "title": "3. F.A.Q.", "page": 1495 },
+        { "id": "ch-4", "title": "4. Courses", "page": 1598 },
+        { "id": "ch-5", "title": "5. Video tutorials", "page": 1624 },
+        { "id": "ch-6", "title": "6. BIM API", "page": 1682 },
+        { "id": "ch-7", "title": "7. Javascript API", "page": 1912 },
+        { "id": "ch-8", "title": "8. Additional topics", "page": 2085 }
+      ],
+      "hotspots": [
+        { "id": "hs-1", "title": "What's new", "page": 29, "targetTopicIndex": -1 },
+        { "id": "hs-2", "title": "Learn BIM", "page": 323, "targetTopicIndex": 1 },
+        { "id": "hs-3", "title": "F.A.Q.", "page": 1495, "targetTopicIndex": -1 },
+        { "id": "hs-4", "title": "Courses", "page": 1598, "targetTopicIndex": -1 },
+        { "id": "hs-5", "title": "Video tutorials", "page": 1624, "targetTopicIndex": -1 },
+        { "id": "hs-6", "title": "BIM API", "page": 1682, "targetTopicIndex": -1 },
+        { "id": "hs-7", "title": "Javascript API (Developer)", "page": 1912, "targetTopicIndex": -1 },
+        { "id": "hs-8", "title": "Additional topics", "page": 2085, "targetTopicIndex": -1 }
+      ]
+    }
+  }
+}
