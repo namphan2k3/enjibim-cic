@@ -15,8 +15,9 @@
    - **Khóa cổng tiếp nhận (`LEAD_ACCEPTING`)**: Staging luôn trả `503`; Production chỉ mở khi `LEAD_ACCEPTING=1` (mặc định `0` cho đến khi qua smoke test).
    - **Ký HMAC-SHA256 & Băm IP**: Dùng `ENJIBIM_LEAD_SECRET` (>= 32 ký tự) để tạo `ipHash` và header `X-CIC-Timestamp`, `X-CIC-Signature`.
    - **Giới hạn & Chống spam**: Giới hạn body `<= 16 KB` (`413`), honeypot field chống bot, và `submissionId` (UUID v4) chống gửi trùng.
-3. **Bảo vệ Trang Cảm ơn (`/cam-on/`) & Tài liệu (`/reader.html`):**
-   - Trang `/cam-on/` kiểm tra `sessionStorage.enjibim_trial_thanks`; nếu truy cập trực tiếp không qua form, **không render `downloadUrl` trong DOM**.
+3. **Bảo vệ Trang Cảm ơn (`/cam-on/**`) & Tài liệu (`/reader.html`):**
+   - **Lớp 1 (Client Guard — đã kích hoạt):** Mọi trang cảm ơn (`/cam-on/tu-van/`, `/cam-on/dung-thu/`, `/cam-on/`, `/cam-on/tai-lieu/`) xác thực đồng bộ `sessionStorage` theo đúng `formType` + `submissionId` + hạn sử dụng **30 phút (`THANK_YOU_SESSION_TTL_MS`)**, chặn giả mạo `?cms-preview=1` trên tab độc lập (`window.self === window.top`) và loại bỏ `?form=` override. Truy cập thẳng bằng URL sẽ lập tức điều hướng `window.location.replace(...)` về biểu mẫu tương ứng trên `/` và **tuyệt đối không render `downloadUrl` hay nội dung cảm ơn vào DOM**.
+   - **Lớp 2 (Server HTTP `302` Guard — Phase 5 & 6):** Khi có backend `api/*.js` và `deploy/viettel/server.mjs`, mỗi lần gửi form thành công `200 OK` sẽ cấp thêm cookie `HttpOnly; SameSite=Lax; Secure` ký HMAC (`enjibim_thanks_token`, TTL 15 phút, gắn `formType` + `submissionId`). `server.mjs` kiểm tra cookie này trước khi trả HTML `/cam-on/**`; nếu truy cập trực tiếp không qua form sẽ trả ngay `302 Found` về biểu mẫu trên `/`, chặn tuyệt đối việc nạp pixel/GTM đếm nhầm chuyển đổi.
    - `pdfjs-dist` tự host local trong `/pdfjs/` (không gọi `cdn.jsdelivr.net`), tránh rủi ro supply-chain CDN ngoài.
    - URL trong CMS (`shared/content-contract.js`) chỉ chấp nhận `/...`, `https://...`, `#...`, `mailto:`, `tel:` — chặn hoàn toàn `javascript:` hay `http://` ở `downloadUrl`.
 4. **Kiểm toàn vẹn & Hardening trên VM (`deploy/viettel/`):**
@@ -36,5 +37,6 @@
    - **`SoftwareApplication`**: Tên `enjiBIM`, `applicationCategory: "DesignApplication"`, `operatingSystem`, mô tả SEO, URL canonical và `publisher` CIC.
    - **`Organization`**: Công ty Cổ phần Công nghệ và Tư vấn CIC (`https://www.cic.com.vn/`).
    - **`FAQPage`**: Sinh tự động từ 6 câu hỏi trong khối `FAQ` (đồng bộ cùng một nguồn JSON với UI hiển thị để bảo đảm Google Rich Results hợp lệ).
-3. **Sẵn sàng Conversion Tracking cho Marketing:**
-   - URL `/cam-on/` cố định làm đích đo lường hoàn tất đăng ký dùng thử (GA4 / Google Ads / Meta Pixel), tách biệt hoàn toàn với trang chủ `/` và không bị crawl nhầm làm trang đích SEO tự nhiên.
+3. **Sẵn sàng Conversion Tracking chuẩn xác cho Marketing:**
+   - 3 đích cảm ơn tách biệt (`/cam-on/tu-van/`, `/cam-on/dung-thu/`, `/cam-on/tai-lieu/`) chỉ kích hoạt sự kiện `enjibim_lead_conversion` & `enjibim_thankyou_view` (đẩy vào `window.dataLayer`) **duy nhất 1 lần cho mỗi `submissionId`** thông qua `claimLeadConversionTracking` (chống trùng lead khi user F5/tải lại trang, không đếm ở chế độ preview).
+   - Kết hợp Lớp 1 (Client redirect ngay khi vào thẳng URL) và Lớp 2 (Server `HttpOnly` signed cookie + HTTP `302` ở Phase 5/6) bảo đảm số liệu GA4 / Google Ads / Meta Pixel phản ánh 100% lead hợp lệ đã submit form.

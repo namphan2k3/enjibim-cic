@@ -19,6 +19,19 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-16 13:28] – Security & Conversion Integrity: Chặn truy cập thẳng URL `/cam-on/**` & chống trùng đếm lead
+- **Mục tiêu phiên:**
+  - Bảo đảm các trang cảm ơn (`/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/`) không thể truy cập hoặc giả mạo trực tiếp qua URL, đồng thời chống bắn trùng sự kiện đo chuyển đổi khi F5.
+- **Các tệp tạo mới / chỉnh sửa chính:**
+  - `src/services/leadService.ts`: siết `readFormThanksSession` (bắt buộc có `submissionId`, khớp `formType`, giới hạn TTL 30 phút `THANK_YOU_SESSION_TTL_MS`, tự xóa session sai/hết hạn) và thêm `claimLeadConversionTracking` khử trùng theo `formType:submissionId`.
+  - `src/thank-you/ThankYouApp.tsx`: bỏ `?form=` override, chỉ cho phép `?cms-preview=1` bên trong iframe (`window.self !== window.top`), đọc session đồng bộ ngay lần render đầu, tự động điều hướng `window.location.replace(...)` về form tương ứng nếu truy cập thẳng URL, và chỉ bắn `enjibim_lead_conversion` / `enjibim_thankyou_view` 1 lần cho mỗi `submissionId` thật.
+  - `docs/08-SECURITY-AND-SEO-ROADMAP.md`, `docs/04-TASK-BOARD.md`, `docs/09-PRODUCTION-UPDATE-LOG.md`, `docs/07-WORKLOG.md`: tài liệu hóa kiến trúc bảo vệ 2 lớp (Client + Server `HttpOnly` signed cookie `enjibim_thanks_token` + HTTP `302` ở Phase 5/6).
+- **Kết quả kiểm chứng (`ci:gate`, Security Browser Tests & Git):**
+  - `npm run build` & `npm run ci:gate`: PASS (`secret-scan` 0, `tsc` 0, `test:cms-build` 4/4, `governance.test.mjs` 7/7, `preflight` 0 blocker).
+  - Chrome DevTools trên `http://127.0.0.1:4175/`: truy cập thẳng `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/dung-thu/?cms-preview=1` đều tự điều hướng ngay về `/#trialdialog` / `/#contact`; gửi form thật chuyển sang trang cảm ơn bình thường, reload F5 giữ nguyên nội dung nhưng không ghi trùng `enjibim_tracked_leads`, **0 lỗi console**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:**
+  - Giữ `vite preview` chạy tại `http://127.0.0.1:4175/` để người dùng kiểm tra; triển khai Lớp 2 server-side `enjibim_thanks_token` ở Phase 5/6.
+
 ## [2026-12-16 13:22] – Form Test Fix: Mở fallback chuyển trang cảm ơn khi chạy trên host preview tĩnh (Vercel) trước Phase 5
 - **Mục tiêu phiên:**
   - Khắc phục tình trạng điền & gửi form trên host preview tĩnh (như Vercel khi chưa triển khai `api/*.js` ở Phase 5) bị nhận `404`/`405` non-JSON và không điều hướng sang `/cam-on/**`.

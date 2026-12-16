@@ -40,7 +40,7 @@
 - **Lưu ý bắt buộc khi triển khai Phase 5 & Phase 6 (Production):**
   1. Bổ sung đầy đủ `api/_proxy.js` + `api/{consultation,trial,support-doc}.js` với chữ ký HMAC-SHA256 và cổng `LEAD_ACCEPTING`, đồng thời gỡ fallback test cục bộ ở `vite.config.ts` và `src/services/leadService.ts`.
   2. Rà soát lại `handleOpenManual` trong `src/App.tsx` (bật lại bypass `hasManualAccessSession()` nếu muốn người dùng đã điền form mở thẳng `/reader.html`).
-  3. Cập nhật `deploy/viettel/server.mjs` (Phase 6) rewrite đủ `/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/` kèm `X-Robots-Tag: noindex, nofollow`.
+  3. Cập nhật `deploy/viettel/server.mjs` (Phase 6) rewrite đủ `/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/` kèm `X-Robots-Tag: noindex, nofollow`, đồng thời xác thực cookie `HttpOnly` ký HMAC (`enjibim_thanks_token`) do `api/*.js` cấp và trả `302` về `/` nếu truy cập thẳng bằng URL để bảo vệ độ chính xác đo lường lead.
 - **Biến môi trường (`/etc/cic-enjibim-<env>.env` / ERP):** Không đổi.
 - **Database / ERP (`docs/erp/**`):** Không đổi; giữ nguyên kế hoạch 3 form `enjibim-consultation`, `enjibim-trial`, `enjibim-support` ở Phase 5.
 - **Kiểm tra sau thay đổi:** `npm run build` và `npm run ci:gate` PASS 100% (`test:cms-build` 4/4 PASS, `governance` 7/7 PASS, `preflight` 0 BLOCKER); kiểm thử E2E cả 3 form trên Vite preview tại `http://127.0.0.1:4175/`.

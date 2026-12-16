@@ -65,7 +65,7 @@
 ---
 
 ## Phase 5: Lớp API Proxy, Tích Hợp CIC ERP & Cổng `ci:gate`
-- [ ] ⬜ Triển khai `shared/server-request.js`, `api/_proxy.js` (`ENJIBIM_LEAD_SECRET`, `ipHash`, `LEAD_ACCEPTING` gate).
+- [ ] ⬜ Triển khai `shared/server-request.js`, `api/_proxy.js` (`ENJIBIM_LEAD_SECRET`, `ipHash`, `LEAD_ACCEPTING` gate, cấp cookie `HttpOnly` ký HMAC `enjibim_thanks_token` TTL 15 phút gắn `formType` + `submissionId`).
 - [ ] ⬜ Triển khai `api/consultation.js`, `api/trial.js`, `api/support-doc.js` (tự động thay thế fallback test cục bộ trong `vite.config.ts` và gỡ fallback `404/405/501` trên non-`enjibim.vn` trong `src/services/leadService.ts`).
 - [ ] ⬜ Rà soát hành vi `handleOpenManual` trong `src/App.tsx` trước Go-Live (hiện tại luôn mở `#docdialog` để phục vụ test form tài liệu → `/cam-on/tai-lieu/` → `/reader.html`; trên production cân nhắc bật lại bypass `hasManualAccessSession()` nếu muốn người dùng đã điền form mở thẳng `/reader.html`).
 - [ ] ⬜ Soạn SQL mẫu bàn giao ERP trong `docs/erp/` (`01_enjibim_asset_and_forms.sql`, `02_enjibim_release_targets.sql`).
@@ -75,6 +75,6 @@
 ---
 
 ## Phase 6: Đóng Gói Viettel Cloud, Smoke Test & Go-Live (`https://enjibim.vn`)
-- [ ] ⬜ Hoàn thiện `deploy/viettel/` (`server.mjs` rewrite đủ `/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/` kèm `X-Robots-Tag: noindex, nofollow`, `release-worker.mjs`, `systemd/`, `apache/`, `env/` để biến `PORT` cấu hình sau, `scripts/*.sh`).
+- [ ] ⬜ Hoàn thiện `deploy/viettel/` (`server.mjs` rewrite đủ `/cam-on/`, `/cam-on/dung-thu/`, `/cam-on/tu-van/`, `/cam-on/tai-lieu/` kèm `X-Robots-Tag: noindex, nofollow` và chặn truy cập trực tiếp không có cookie `enjibim_thanks_token` bằng HTTP `302` về form gốc, `release-worker.mjs`, `systemd/`, `apache/`, `env/` để biến `PORT` cấu hình sau, `scripts/*.sh`).
 - [ ] ⬜ Viết `scripts/smoke-release.mjs` (kiểm tra `/`, `/reader.html`, `/cam-on/`, không POST khi cổng lead đang mở).
 - [ ] ⬜ Thực hiện checklist Go-Live theo 3 cổng: ERP (Cổng A) → Staging VM (Cổng B) → Production VM & cắt DNS `enjibim.vn` (Cổng C) → bật `LEAD_ACCEPTING=1` và xác minh lead thật đầu tiên của 3 form; ghi nhận đầy đủ vào `docs/09-PRODUCTION-UPDATE-LOG.md`.

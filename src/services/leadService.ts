@@ -4,6 +4,8 @@ export const TRIAL_THANKS_KEY = 'enjibim_trial_thanks';
 export const MANUAL_ACCESS_KEY = 'enjibim_manual_demo';
 export const CONSULTATION_THANKS_KEY = 'enjibim_thanks_consultation';
 export const SUPPORT_DOC_THANKS_KEY = 'enjibim_thanks_support_doc';
+export const THANK_YOU_SESSION_TTL_MS = 30 * 60 * 1000;
+const TRACKED_LEADS_KEY = 'enjibim_tracked_leads';
 
 export type FormThanksType = 'consultation' | 'trial' | 'support-doc';
 
@@ -146,27 +148,70 @@ export function saveFormThanksSession(session: FormThanksSession): void {
 
 export function readFormThanksSession(formType: FormThanksType): FormThanksSession | null {
   if (typeof window === 'undefined') return null;
+  const key = getThanksStorageKey(formType);
   try {
-    const raw = window.sessionStorage.getItem(getThanksStorageKey(formType));
+    const raw = window.sessionStorage.getItem(key);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<FormThanksSession> & { useCase?: string };
+    const submissionId = String(parsed.submissionId || '').trim();
+    const name = String(parsed.name || '').trim();
+    const email = String(parsed.email || '').trim();
+    const matchesForm =
+      parsed.formType === formType || (!parsed.formType && formType === 'trial');
+    const submittedAt =
+      typeof parsed.submittedAt === 'number'
+        ? parsed.submittedAt
+        : Date.parse(String(parsed.submittedAt || ''));
+    const age = Date.now() - submittedAt;
+
+    if (
+      !submissionId ||
+      (!name && !email) ||
+      !matchesForm ||
+      !Number.isFinite(submittedAt) ||
+      age < -60_000 ||
+      age > THANK_YOU_SESSION_TTL_MS
+    ) {
+      window.sessionStorage.removeItem(key);
+      return null;
+    }
+
     return {
-      formType: parsed.formType || formType,
-      name: String(parsed.name || ''),
-      email: String(parsed.email || ''),
+      formType,
+      name,
+      email,
       phone: parsed.phone ? String(parsed.phone) : undefined,
       company: parsed.company ? String(parsed.company) : undefined,
       selectedOption: parsed.selectedOption || parsed.useCase || undefined,
       secondaryOption: parsed.secondaryOption ? String(parsed.secondaryOption) : undefined,
       resourceId: parsed.resourceId ? String(parsed.resourceId) : undefined,
-      submittedAt:
-        typeof parsed.submittedAt === 'number'
-          ? parsed.submittedAt
-          : Date.parse(String(parsed.submittedAt || '')) || Date.now(),
-      submissionId: parsed.submissionId ? String(parsed.submissionId) : undefined,
+      submittedAt,
+      submissionId,
     };
   } catch {
+    try {
+      window.sessionStorage.removeItem(key);
+    } catch {
+      /* noop */
+    }
     return null;
+  }
+}
+
+export function claimLeadConversionTracking(
+  formType: FormThanksType,
+  submissionId: string,
+): boolean {
+  if (typeof window === 'undefined' || !submissionId.trim()) return false;
+  const token = `${formType}:${submissionId.trim()}`;
+  try {
+    const raw = window.sessionStorage.getItem(TRACKED_LEADS_KEY);
+    const tracked: string[] = raw ? (JSON.parse(raw) as string[]) : [];
+    if (!Array.isArray(tracked) || tracked.includes(token)) return false;
+    window.sessionStorage.setItem(TRACKED_LEADS_KEY, JSON.stringify([...tracked.slice(-19), token]));
+    return true;
+  } catch {
+    return true;
   }
 }
 
