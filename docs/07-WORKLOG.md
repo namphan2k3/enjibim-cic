@@ -19,6 +19,12 @@
 
 ## Phần 2: Lịch Sử Các Phiên Làm Việc (Mới Nhất Ở Trên)
 
+## [2026-12-18 15:35] – Prototype: Phác thảo HTML tương tác `help.enjibim.vn` theo đúng Design Tokens `enjiBIM`
+- **Mục tiêu phiên:** Tạo file preview HTML có thể tương tác (`Trang chủ Help` + `Bài viết mở từ F1` + tìm kiếm `Ctrl+K`) cho `help.enjibim.vn`, dùng đúng design tokens `#f75e1c` / `#32373b` / `#637078` / `#f7f8fa` / `#e4e7e9`, không mang phong cách AI trang trí thừa, chụp ảnh kiểm chứng trên desktop và cửa sổ WebView hẹp `480px`.
+- **Các tệp tạo mới / chỉnh sửa chính:** `docs/prototype/help-preview.html`, `docs/07-WORKLOG.md`.
+- **Kết quả kiểm chứng (`ci:gate`, Visual Capture & Git):** `npm run ci:gate` PASS; chụp kiểm chứng 3 khung (`Trang chủ 1440px`, `Bài viết F1 1440px`, `WebView 480px`), ảnh SVG logo & `9.png` tải đủ, **0 lỗi console**, **0 tràn ngang**; đã commit & push lên `origin/main`.
+- **Quyết định phát sinh / Việc tiếp theo:** Chờ phản hồi của người dùng về layout phác thảo `help.enjibim.vn` trước khi dựng dự án tài liệu chính thức (VitePress / Astro Starlight).
+
 ## [2026-12-16 16:00] – Layout & Nav Order: Đưa `FAQ` lên trước form `Liên hệ`
 - **Mục tiêu phiên:** Đặt khối câu hỏi thường gặp `#faq` ngay trước form tư vấn `#contact` và đồng bộ thứ tự `... → Phiên bản → FAQ → Liên hệ` trên thanh điều hướng.
 - **Các tệp tạo mới / chỉnh sửa chính:** `src/App.tsx`, `src/content/defaults.vi.json`, `src/content/published.json`, `docs/07-WORKLOG.md`.

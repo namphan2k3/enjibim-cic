@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trung tâm Tài liệu &amp; Trợ giúp | enjiBIM 2027</title>
+    <link rel="icon" type="image/svg+xml" href="../../public/favicon-enjibim.svg" />
+    <style>
+      :root {
+        --orange: #f75e1c;
+        --orange-hover: #d94e13;
+        --orange-text: #c64c16;
+        --orange-soft: #fff3eb;
+        --amber: #fd9511;
+        --amber-soft: #fff8eb;
+        --danger: #dd2a2c;
+        --ink: #32373b;
+        --muted: #637078;
+        --line: #e4e7e9;
+        --line-strong: #cfd6dc;
+        --surface: #f7f8fa;
+        --white: #ffffff;
+        --mono: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+        --sans: 'Segoe UI', Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        font: 15px/1.6 var(--sans);
+        color: var(--ink);
+        background: var(--white);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      code,
+      kbd {
+        font-family: var(--mono);
+      }
+
+      kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1px 6px;
+        border-radius: 4px;
+        border: 1px solid var(--line-strong);
+        border-bottom-width: 2px;
+        background: var(--surface);
+        color: var(--ink);
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      code {
+        padding: 1px 6px;
+        border-radius: 4px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        font-size: 13px;
+      }
+
+      .wrap {
+        width: min(1220px, 94%);
+        margin: 0 auto;
+      }
+
+      /* Top Technical Utility Header */
+      .topbar {
+        position: relative;
+        z-index: 30;
+        height: 60px;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .topbar-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-group {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .brand-logo {
+        width: 112px;
+        height: 36px;
+        object-fit: contain;
+        display: block;
+      }
+
+      .brand-sep {
+        width: 1px;
+        height: 20px;
+        background: var(--line-strong);
+      }
+
+      .brand-sub {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .topnav {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .topnav button {
+        border: 0;
+        background: transparent;
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          color 0.15s,
+          background 0.15s;
+      }
+
+      .topnav button:hover {
+        color: var(--ink);
+        background: var(--surface);
+      }
+
+      .topnav button[aria-current='page'] {
+        color: var(--orange-text);
+        background: var(--orange-soft);
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .ctrl-select {
+        height: 34px;
+        padding: 0 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        background: var(--white);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .lang-switch {
+        display: inline-flex;
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .lang-switch button {
+        border: 0;
+        background: var(--white);
+        color: var(--muted);
+        padding: 0 9px;
+        height: 32px;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .lang-switch button.active {
+        background: var(--ink);
+        color: var(--white);
+      }
+
+      .btn-ext {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 6px 8px;
+        white-space: nowrap;
+      }
+
+      .btn-ext:hover {
+        color: var(--orange-text);
+      }
+
+      .btn-support {
+        height: 34px;
+        padding: 0 12px;
+        border-radius: 6px;
+        border: 1px solid #f0c2ab;
+        background: var(--white);
+        color: var(--orange-text);
+        font-size: 12.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn-support:hover {
+        background: var(--orange-soft);
+        border-color: var(--orange);
+      }
+
+      /* View switching */
+      .view-pane[hidden] {
+        display: none !important;
+      }
+
+      /* VIEW A: HELP CENTER HOME */
+      .search-band {
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        padding: 40px 0 36px;
+      }
+
+      .search-layout {
+        max-width: 820px;
+      }
+
+      .kicker-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--orange-text);
+      }
+
+      .kicker-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 2px;
+        background: var(--orange);
+      }
+
+      .search-band h1 {
+        margin: 0 0 8px;
+        font-size: clamp(24px, 3vw, 32px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.22;
+        color: var(--ink);
+      }
+
+      .search-sub {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .search-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        background: var(--white);
+        border: 1px solid var(--line-strong);
+        border-radius: 6px;
+        height: 48px;
+        padding: 0 12px 0 14px;
+        transition: border-color 0.15s;
+      }
+
+      .search-box:focus-within {
+        border-color: var(--orange);
+        box-shadow: 0 0 0 3px rgba(247, 94, 28, 0.12);
+      }
+
+      .search-box svg {
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+        flex-shrink: 0;
+        margin-right: 10px;
+      }
+
+      .search-box input {
+        flex: 1;
+        border: 0;
+        outline: none;
+        background: transparent;
+        color: var(--ink);
+        font-size: 14.5px;
+        min-width: 0;
+      }
+
+      .search-clear {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        padding: 4px 8px;
+        cursor: pointer;
+        display: none;
+      }
+
+      .search-clear.show {
+        display: inline-flex;
+      }
+
+      .quick-topics {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 14px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .quick-topics button {
+        border: 0;
+        background: transparent;
+        padding: 2px 0;
+        color: var(--ink);
+        font-weight: 600;
+        cursor: pointer;
+        border-bottom: 1px dashed var(--line-strong);
+      }
+
+      .quick-topics button:hover {
+        color: var(--orange-text);
+        border-bottom-color: var(--orange);
+      }
+
+      /* Directory Grid */
+      .dir-section {
+        padding: 42px 0 44px;
+      }
+
+      .dir-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .dir-head h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .dir-count {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .dir-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .dir-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        padding: 22px;
+        transition: border-color 0.15s;
+      }
+
+      .dir-card:hover {
+        border-color: var(--line-strong);
+      }
+
+      .dir-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+
+      .dir-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        color: var(--orange);
+      }
+
+      .dir-icon svg {
+        width: 19px;
+        height: 19px;
+      }
+
+      .dir-num {
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .dir-card h3 {
+        margin: 0 0 6px;
+        font-size: 16.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .dir-desc {
+        margin: 0 0 14px;
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .dir-links {
+        list-style: none;
+        margin: auto 0 0;
+        padding: 12px 0 0;
+        border-top: 1px solid var(--line);
+        display: grid;
+        gap: 7px;
+      }
+
+      .dir-links button {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: transparent;
+        padding: 3px 0;
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+      }
+
+      .dir-links button:hover {
+        color: var(--orange-text);
+      }
+
+      .dir-links button span:last-child {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .dir-links button:hover span:last-child {
+        color: var(--orange);
+      }
+
+      .dir-card.hidden-card {
+        display: none;
+      }
+
+      /* Release & Support Utility Band */
+      .utility-band {
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+        padding: 36px 0 52px;
+      }
+
+      .utility-grid {
+        display: grid;
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 20px;
+      }
+
+      .panel {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px 24px;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .panel-head h2 {
+        margin: 0;
+        font-size: 16.5px;
+        font-weight: 700;
+      }
+
+      .panel-link {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--orange-text);
+      }
+
+      .release-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+
+      .release-table td {
+        padding: 10px 8px;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      .release-table td:first-child {
+        padding-left: 0;
+        width: 96px;
+        white-space: nowrap;
+        font-family: var(--mono);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .release-table td:last-child {
+        padding-right: 0;
+        width: 96px;
+        text-align: right;
+        color: var(--muted);
+        white-space: nowrap;
+        font-size: 12.5px;
+      }
+
+      .support-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .support-card p {
+        margin: 0;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .support-actions {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 38px;
+        padding: 0 16px;
+        border-radius: 6px;
+        border: 0;
+        background: var(--orange);
+        color: var(--white);
+        font-size: 13.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .btn-primary:hover {
+        background: var(--orange-hover);
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        height: 38px;
+        padding: 0 14px;
+        border-radius: 6px;
+        border: 1px solid var(--line-strong);
+        background: var(--white);
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-outline:hover {
+        border-color: var(--orange);
+        color: var(--orange-text);
+      }
+
+      /* VIEW B: F1 TECHNICAL ARTICLE DOCS SHELL */
+      .docs-bar-mobile {
+        display: none;
+        padding: 8px 3%;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .docs-shell {
+        width: min(1280px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 268px minmax(0, 1fr) 210px;
+        min-height: calc(100vh - 120px);
+      }
+
+      .docs-sidebar {
+        border-right: 1px solid var(--line);
+        background: var(--surface);
+        padding: 20px 14px 36px;
+      }
+
+      .sidebar-group + .sidebar-group {
+        margin-top: 20px;
+      }
+
+      .sidebar-heading {
+        padding: 0 10px 6px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .sidebar-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 2px;
+      }
+
+      .sidebar-list button {
+        width: 100%;
+        text-align: left;
+        border: 0;
+        background: transparent;
+        padding: 7px 10px;
+        border-radius: 5px;
+        border-left: 2px solid transparent;
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .sidebar-list button:hover {
+        background: #eceff2;
+      }
+
+      .sidebar-list button.active {
+        background: var(--orange-soft);
+        border-left-color: var(--orange);
+        color: var(--orange-text);
+        font-weight: 700;
+      }
+
+      .docs-article {
+        padding: 28px 44px 56px;
+        max-width: 780px;
+      }
+
+      .breadcrumbs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .breadcrumbs button {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        color: var(--orange-text);
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .docs-article h1 {
+        margin: 0 0 12px;
+        font-size: clamp(24px, 2.8vw, 31px);
+        font-weight: 700;
+        line-height: 1.25;
+        letter-spacing: -0.015em;
+      }
+
+      .meta-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 14px;
+        padding: 10px 14px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        font-size: 12.5px;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+
+      .meta-strip strong {
+        color: var(--ink);
+      }
+
+      .docs-lead {
+        font-size: 15.5px;
+        color: var(--ink);
+        margin: 0 0 22px;
+      }
+
+      .docs-article h2 {
+        margin: 28px 0 10px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      .docs-article ol,
+      .docs-article ul {
+        margin: 10px 0 18px;
+        padding-left: 20px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .doc-figure {
+        margin: 20px 0;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        padding: 10px;
+      }
+
+      .doc-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 4px;
+        border: 1px solid var(--line);
+      }
+
+      .doc-figure figcaption {
+        padding: 8px 4px 2px;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .doc-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 16px 0 22px;
+        font-size: 13.5px;
+        border: 1px solid var(--line);
+      }
+
+      .doc-table th,
+      .doc-table td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .doc-table th {
+        background: var(--surface);
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .callout {
+        margin: 18px 0;
+        padding: 14px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        border-left-width: 4px;
+        background: var(--surface);
+        font-size: 13.5px;
+      }
+
+      .callout strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .callout.tip {
+        border-left-color: var(--orange);
+        background: var(--orange-soft);
+      }
+
+      .callout.tip strong {
+        color: var(--orange-text);
+      }
+
+      .callout.warn {
+        border-left-color: var(--amber);
+        background: var(--amber-soft);
+      }
+
+      .callout.warn strong {
+        color: #9e5a00;
+      }
+
+      .doc-footer-nav {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .pager-btn {
+        border: 1px solid var(--line);
+        background: var(--white);
+        border-radius: 6px;
+        padding: 12px 14px;
+        text-align: left;
+        cursor: pointer;
+        display: grid;
+        gap: 2px;
+      }
+
+      .pager-btn.next {
+        text-align: right;
+      }
+
+      .pager-btn:hover {
+        border-color: var(--orange);
+      }
+
+      .pager-btn span {
+        font-size: 11.5px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .pager-btn strong {
+        font-size: 13.5px;
+        color: var(--ink);
+      }
+
+      .feedback-bar {
+        margin-top: 20px;
+        padding: 14px 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 13px;
+      }
+
+      .feedback-btns {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .feedback-btns button {
+        border: 1px solid var(--line-strong);
+        background: var(--white);
+        border-radius: 5px;
+        padding: 5px 12px;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .feedback-btns button.picked {
+        border-color: var(--orange);
+        background: var(--orange-soft);
+        color: var(--orange-text);
+      }
+
+      .docs-toc {
+        padding: 28px 18px 36px 8px;
+      }
+
+      .toc-sticky {
+        position: sticky;
+        top: 84px;
+        border-left: 1px solid var(--line);
+        padding-left: 14px;
+      }
+
+      .toc-title {
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .toc-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 7px;
+        font-size: 12.5px;
+      }
+
+      .toc-list a {
+        color: var(--muted);
+      }
+
+      .toc-list a:hover,
+      .toc-list a.active {
+        color: var(--orange-text);
+        font-weight: 600;
+      }
+
+      /* Footer */
+      .help-footer {
+        border-top: 1px solid var(--line);
+        background: var(--white);
+        padding: 22px 0;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      /* Responsive (including narrow 480px in-app WebView pane) */
+      @media (max-width: 1060px) {
+        .dir-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .docs-shell {
+          grid-template-columns: 240px minmax(0, 1fr);
+        }
+        .docs-toc {
+          display: none;
+        }
+        .btn-ext {
+          display: none;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .topnav,
+        .brand-sep,
+        .brand-sub {
+          display: none;
+        }
+        .utility-grid {
+          grid-template-columns: 1fr;
+        }
+        .docs-bar-mobile {
+          display: flex;
+        }
+        .docs-shell {
+          grid-template-columns: 1fr;
+        }
+        .docs-sidebar {
+          display: none;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+        .docs-sidebar.open {
+          display: block;
+        }
+        .docs-article {
+          padding: 22px 16px 40px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .dir-grid {
+          grid-template-columns: 1fr;
+        }
+        .btn-support span.hide-sm,
+        .lang-switch {
+          display: none;
+        }
+        .doc-footer-nav {
+          grid-template-columns: 1fr;
+        }
+        .pager-btn.next {
+          text-align: left;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="brand-group">
+          <a
+            href="#home"
+            class="brand-link"
+            id="brandHomeBtn"
+            aria-label="enjiBIM Help Center"
+          >
+            <img
+              class="brand-logo"
+              src="../../public/images/brand/logo-enjibim.svg"
+              alt="enjiBIM"
+            />
+          </a>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <span class="brand-sub">Trung tâm Tài liệu</span>
+        </div>
+
+        <nav class="topnav" aria-label="Điều hướng tài liệu">
+          <button type="button" data-nav="home" aria-current="page">Trang chủ</button>
+          <button type="button" data-nav="article">Hướng dẫn F1</button>
+          <button type="button" data-nav="releases">Cập nhật phiên bản</button>
+          <button type="button" data-nav="troubleshoot">Xử lý sự cố</button>
+        </nav>
+
+        <div class="top-actions">
+          <select id="docVersion" name="doc_version" class="ctrl-select" aria-label="Phiên bản tài liệu">
+            <option value="2027">v2027 (Mới nhất)</option>
+            <option value="2026">v2026</option>
+          </select>
+          <div class="lang-switch" role="group" aria-label="Ngôn ngữ">
+            <button type="button" class="active">VI</button>
+            <button type="button">EN</button>
+          </div>
+          <a class="btn-ext" href="https://enjibim.vn/" target="_blank" rel="noopener noreferrer">
+            enjibim.vn ↗
+          </a>
+          <button type="button" class="btn-support" data-nav="article">
+            Gửi yêu cầu <span class="hide-sm">kỹ thuật</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW A: HELP CENTER HOME -->
+    <main id="viewHome" class="view-pane">
+      <section class="search-band">
+        <div class="wrap search-layout">
+          <div class="kicker-row">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>HELP.ENJIBIM.VN · TRUY CẬP TRỰC TIẾP TỪ PHẦN MỀM</span>
+          </div>
+          <h1>Tài liệu hướng dẫn sử dụng enjiBIM 2027</h1>
+          <p class="search-sub">
+            Tra cứu nhanh lệnh thiết kế, quy trình BIM, chuẩn DWG/IFC và khắc phục sự cố — mở tự do từ phím <kbd>F1</kbd> không cần đăng nhập.
+          </p>
+
+          <label class="search-box" for="helpSearchInput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+            <input
+              id="helpSearchInput"
+              type="search"
+              placeholder="Tìm lệnh, định dạng tệp hoặc mã lỗi (ví dụ: Layer, IFC, bản quyền)..."
+              autocomplete="off"
+            />
+            <button type="button" id="helpSearchClear" class="search-clear" aria-label="Xóa tìm kiếm">
+              ✕
+            </button>
+            <kbd>Ctrl+K</kbd>
+          </label>
+
+          <div class="quick-topics">
+            <span>Truy cập nhanh:</span>
+            <button type="button" data-open-article="layers">Quản lý Layers</button>
+            <button type="button" data-open-article="license">Kích hoạt bản quyền</button>
+            <button type="button" data-open-article="dwg">Nhập bản vẽ DWG</button>
+            <button type="button" data-open-article="ifc">Xuất dữ liệu IFC 4</button>
+            <button type="button" data-open-article="parametric">Cấu kiện tham số</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="dir-section" id="directorySection">
+        <div class="wrap">
+          <div class="dir-head">
+            <h2>Danh mục tài liệu theo quy trình làm việc</h2>
+            <span class="dir-count" id="dirStatusText">6 chuyên mục · 24 bài hướng dẫn cốt lõi</span>
+          </div>
+
+          <div class="dir-grid" id="dirGrid">
+            <article class="dir-card" data-keywords="cài đặt bản quyền kích hoạt khởi đầu cấu hình start">
+              <div class="dir-card-top">
+                <div class="dir-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <rect x="3" y="4" width="18" height="14" rx="2" />
+                    <path d="M8 21h8M12 18v3" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="dir-num">01</span>
+              </div>
+              <h3>Bắt đầu &amp; Cài đặt</h3>
+              <p class="dir-desc">Yêu cầu phần cứng, cài đặt bộ cài Windows 64-bit và kích hoạt khóa bản quyền.</p>
+              <ul class="dir-links">
+                <li><button type="button" data-open-article="license"><span>Cài đặt &amp; kích hoạt dùng thử 30 ngày</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="license"><span>Chuyển license sang máy tính mới</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Cấu hình đơn vị &amp; template dự án</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Yêu cầu đồ họa OpenGL / DirectX</span><span>→</span></button></li>
+              </ul>
+            </article>
+
+            <article class="dir-card" data-keywords="kiến trúc tường cửa sàn mái lưới trục tham số parametric">
+              <div class="dir-card-top">
+                <div class="dir-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="dir-num">02</span>
+              </div>
+              <h3>Thiết kế Kiến trúc</h3>
+              <p class="dir-desc">Xây dựng hệ lưới trục, cao độ tầng và các cấu kiện tường, cửa, cầu thang 3D.</p>
+              <ul class="dir-links">
+                <li><button type="button" data-open-article="parametric"><span>Tạo lưới trục &amp; cao độ tầng</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="parametric"><span>Cấu kiện tham số: Tường, Cửa, Sàn</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="parametric"><span>Styles – Tùy biến kiểu đối tượng</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="parametric"><span>Tính diện tích phòng &amp; thống kê</span><span>→</span></button></li>
+              </ul>
+            </article>
+
+            <article class="dir-card" data-keywords="nội thất vật liệu ánh sáng phối cảnh render perspective">
+              <div class="dir-card-top">
+                <div class="dir-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z" stroke-linejoin="round" />
+                    <path d="M12 12 20 7.5M12 12 4 7.5M12 12v9" />
+                  </svg>
+                </div>
+                <span class="dir-num">03</span>
+              </div>
+              <h3>Nội thất &amp; Trực quan hóa</h3>
+              <p class="dir-desc">Bố trí thư viện đồ nội thất, vật liệu bề mặt và thiết lập góc nhìn diễn họa.</p>
+              <ul class="dir-links">
+                <li><button type="button" data-open-article="layers"><span>Thư viện nội thất &amp; gán vật liệu</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Góc nhìn Axonometric &amp; Perspective</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Thiết lập ánh sáng &amp; mặt cắt 3D</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Xuất ảnh trình bày &amp; PDF3D</span><span>→</span></button></li>
+              </ul>
+            </article>
+
+            <article class="dir-card" data-keywords="hồ sơ bản vẽ layout mặt bằng mặt cắt layers quản lý lớp">
+              <div class="dir-card-top">
+                <div class="dir-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z" stroke-linejoin="round" />
+                    <path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="dir-num">04</span>
+              </div>
+              <h3>Hồ sơ Kỹ thuật &amp; Layers</h3>
+              <p class="dir-desc">Đồng bộ mặt bằng, mặt đứng, mặt cắt, quản lý lớp hiển thị và dàn trang in.</p>
+              <ul class="dir-links">
+                <li><button type="button" data-open-article="layers"><span>Layers – Quản lý lớp đối tượng</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Tạo mặt cắt &amp; trích chi tiết 2D</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Ghi kích thước &amp; ký hiệu bản vẽ</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="layers"><span>Dàn trang Layout &amp; xuất PDF</span><span>→</span></button></li>
+              </ul>
+            </article>
+
+            <article class="dir-card" data-keywords="dwg dxf ifc rvt skp trao đổi dữ liệu point cloud rcp">
+              <div class="dir-card-top">
+                <div class="dir-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <path d="M7 7h11l-3-3m3 3-3 3M17 17H6l3 3m-3-3 3-3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <span class="dir-num">05</span>
+              </div>
+              <h3>Trao đổi Dữ liệu CAD / BIM</h3>
+              <p class="dir-desc">Chuyển đổi DWG/DXF sang BIM, liên thông IFC, RVT, SKP và đám mây điểm.</p>
+              <ul class="dir-links">
+                <li><button type="button" data-open-article="dwg"><span>Nhập &amp; dọn sạch bản vẽ DWG 2D</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="ifc"><span>Thiết lập xuất mô hình IFC 2x3 / IFC 4</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="ifc"><span>Liên kết mô hình Revit (RVT) &amp; SKP</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="dwg"><span>Nhập đám mây điểm E57 / PLY / RCP</span><span>→</span></button></li>
+              </ul>
+            </article>
+
+            <article class="dir-card" data-keywords="lỗi sự cố font chậm màn hình đen crash khắc phục troubleshoot">
+              <div class="dir-card-top">
+                <div class="dir-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v5m0 3.5v.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <span class="dir-num">06</span>
+              </div>
+              <h3>Xử lý sự cố &amp; Tối ưu</h3>
+              <p class="dir-desc">Khắc phục nhanh lỗi font tiếng Việt, hiệu năng file lớn và sự cố kích hoạt.</p>
+              <ul class="dir-links">
+                <li><button type="button" data-open-article="troubleshoot"><span>Sửa lỗi font TCVN3/VNI khi mở DWG</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="troubleshoot"><span>Khắc phục khung nhìn 3D không hiển thị</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="troubleshoot"><span>Tối ưu dung lượng &amp; tốc độ file BIM</span><span>→</span></button></li>
+                <li><button type="button" data-open-article="license"><span>Mã lỗi thường gặp khi kích hoạt offline</span><span>→</span></button></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="utility-band" id="releasesSection">
+        <div class="wrap utility-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Ghi chú phát hành (Release Notes)</h2>
+              <button type="button" class="panel-link" data-open-article="releases">
+                Xem đầy đủ →
+              </button>
+            </div>
+            <table class="release-table">
+              <tbody>
+                <tr>
+                  <td>v2027.1</td>
+                  <td>Cải thiện tốc độ nhập file IFC 4 dung lượng lớn và bổ sung Styles cửa sổ đa cánh.</td>
+                  <td>10/2026</td>
+                </tr>
+                <tr>
+                  <td>v2027.0</td>
+                  <td>Nâng cấp đồng bộ hồ sơ mặt cắt 2D/3D, hỗ trợ trực tiếp DWG 2027 &amp; Point Cloud RCP.</td>
+                  <td>09/2026</td>
+                </tr>
+                <tr>
+                  <td>v2026.4</td>
+                  <td>Vá lỗi lệch layer khi xuất PDF hàng loạt và tối ưu độ nét ảnh Perspective.</td>
+                  <td>06/2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel support-card">
+            <div class="panel-head">
+              <h2>Bộ mẫu thực hành &amp; Hỗ trợ CIC</h2>
+            </div>
+            <p>
+              Cần tệp dự án mẫu (<code>nha-pho-4-tang.dwg</code> / <code>sample-office.ifc</code>) hoặc gặp lỗi không nằm trong tài liệu? Gửi mã lỗi kèm ảnh chụp màn hình để kỹ thuật viên CIC hỗ trợ trực tiếp.
+            </p>
+            <div class="support-actions">
+              <button type="button" class="btn-primary" data-open-article="layers">
+                Mở bài hướng dẫn mẫu F1
+              </button>
+              <a class="btn-outline" href="https://enjibim.vn/#contact" target="_blank" rel="noopener noreferrer">
+                Báo lỗi tới CIC ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW B: F1 TECHNICAL ARTICLE DOCS SHELL -->
+    <section id="viewArticle" class="view-pane" hidden>
+      <div class="docs-bar-mobile">
+        <button type="button" id="toggleSidebarBtn" class="btn-outline">☰ Mục lục bài học</button>
+        <button type="button" class="btn-outline" data-nav="home">← Trang chủ Help</button>
+      </div>
+
+      <div class="docs-shell">
+        <aside class="docs-sidebar" id="docsSidebar" aria-label="Cây thư mục tài liệu">
+          <div class="sidebar-group">
+            <div class="sidebar-heading">01 · Bắt đầu</div>
+            <ul class="sidebar-list">
+              <li><button type="button" data-article-id="license">Kích hoạt bản quyền</button></li>
+              <li><button type="button" data-article-id="dwg">Nhập bản vẽ DWG 2D</button></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-heading">04 · Hồ sơ &amp; Layers</div>
+            <ul class="sidebar-list">
+              <li><button type="button" data-article-id="layers" class="active">Quản lý Layers (Lệnh LAYER)</button></li>
+              <li><button type="button" data-article-id="parametric">Cấu kiện tham số &amp; Styles</button></li>
+              <li><button type="button" data-article-id="ifc">Xuất dữ liệu IFC 4</button></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-group">
+            <div class="sidebar-heading">06 · Phiên bản &amp; Sự cố</div>
+            <ul class="sidebar-list">
+              <li><button type="button" data-article-id="releases">Có gì mới trong 2027</button></li>
+              <li><button type="button" data-article-id="troubleshoot">Xử lý lỗi font &amp; hiển thị</button></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="docs-article">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <button type="button" data-nav="home">Trang chủ</button>
+            <span>/</span>
+            <span>Hồ sơ Kỹ thuật &amp; Layers</span>
+            <span>/</span>
+            <strong id="bcTitle">Quản lý Layers</strong>
+          </nav>
+
+          <h1 id="artTitle">Layers – Quản lý lớp đối tượng trong dự án</h1>
+
+          <div class="meta-strip">
+            <span>Phiên bản: <strong>enjiBIM 2027</strong></span>
+            <span>·</span>
+            <span>Lệnh gọi nhanh: <code id="artCmd">LAYER</code></span>
+            <span>·</span>
+            <span>Phím trợ giúp: <kbd>F1</kbd></span>
+            <span>·</span>
+            <span>Topic ID: <code id="artSlug">/v2027/vi/layers</code></span>
+          </div>
+
+          <p class="docs-lead" id="artLead">
+            Bảng quản lý <strong>Layers</strong> giúp phân nhóm toàn bộ đối tượng 3D (tường, cửa, nội thất) và nét vẽ 2D theo tầng hoặc hạng mục, đồng thời kiểm soát nhanh việc bật/tắt hiển thị khi triển khai bản vẽ hồ sơ.
+          </p>
+
+          <h2 id="sec-steps">1. Quy trình thao tác nhanh</h2>
+          <ol id="artSteps">
+            <li>Nhấn biểu tượng <strong>Layers</strong> ở thanh công cụ bên trái hoặc gõ lệnh <code>LAYER</code> rồi nhấn <kbd>Enter</kbd>.</li>
+            <li>Chọn nút <strong>Tạo nhóm / Layer mới</strong>, đặt tên theo quy ước hồ sơ (ví dụ: <code>KT-TUONG</code>, <code>KT-CUA</code>, <code>NT-NOITHAT</code>).</li>
+            <li>Bấm biểu tượng bóng đèn để bật/tắt hiển thị theo từng khung nhìn mặt bằng hoặc bản in Layout.</li>
+            <li>Nhấn biểu tượng khóa đối với lớp bản vẽ CAD tham chiếu (DWG nền) để tránh xê dịch khi dựng mô hình.</li>
+          </ol>
+
+          <figure class="doc-figure">
+            <img
+              src="../../public/images/enjibim/9.png"
+              alt="Bảng quản lý Layers và bản vẽ đồng bộ trong enjiBIM"
+            />
+            <figcaption>
+              Hình 1: Bảng quản lý Layers bên trái đồng bộ trực tiếp với bản vẽ mặt bằng và mặt đứng trên cùng trang Layout.
+            </figcaption>
+          </figure>
+
+          <h2 id="sec-params">2. Ý nghĩa các cột thuộc tính chính</h2>
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th>Thuộc tính</th>
+                <th>Tác dụng trong dự án</th>
+                <th>Lưu ý khi xuất DWG / PDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bật / Tắt (Visible)</strong></td>
+                <td>Ẩn hoặc hiện toàn bộ cấu kiện thuộc lớp trên không gian làm việc.</td>
+                <td>Lớp đang tắt mặc định không in ra PDF trừ khi bật lại trong Layout.</td>
+              </tr>
+              <tr>
+                <td><strong>Khóa (Lock)</strong></td>
+                <td>Vẫn nhìn thấy để bắt điểm (Snap), nhưng không cho phép xóa hoặc di chuyển.</td>
+                <td>Nên khóa lớp <code>CAD-NEN</code> sau khi nhập bản vẽ DWG.</td>
+              </tr>
+              <tr>
+                <td><strong>Màu &amp; Kiểu nét</strong></td>
+                <td>Quy định nét mảnh/nét cắt khi xuất bản vẽ kỹ thuật 2D.</td>
+                <td>Ánh xạ tự động sang bảng Layer của AutoCAD khi xuất <code>.dwg</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout tip">
+            <strong>Mẹo làm việc nhanh</strong>
+            Khi làm việc với bản vẽ cải tạo, hãy đưa toàn bộ mặt bằng hiện trạng DWG vào một lớp riêng (ví dụ <code>00-HIEN-TRANG</code>) và bật chế độ khóa để dễ bắt điểm dựng tường mới mà không bị chọn nhầm nét cũ.
+          </div>
+
+          <div class="callout warn">
+            <strong>Lưu ý khi trao đổi IFC</strong>
+            Việc ẩn lớp (Visible = Off) trên giao diện chỉ ảnh hưởng tới hiển thị tại khung nhìn hiện tại. Nếu bạn không muốn xuất một lớp ra tệp <code>.ifc</code>, hãy bỏ chọn lớp đó trong mục thiết lập xuất IFC.
+          </div>
+
+          <div class="doc-footer-nav">
+            <button type="button" class="pager-btn" data-open-article="dwg">
+              <span>← Bài trước</span>
+              <strong>Nhập bản vẽ DWG 2D</strong>
+            </button>
+            <button type="button" class="pager-btn next" data-open-article="parametric">
+              <span>Bài tiếp theo →</span>
+              <strong>Cấu kiện tham số &amp; Styles</strong>
+            </button>
+          </div>
+
+          <div class="feedback-bar">
+            <span>Bài hướng dẫn này có giải quyết được vấn đề của bạn?</span>
+            <div class="feedback-btns">
+              <button type="button" data-fb="yes">Có, hữu ích</button>
+              <button type="button" data-fb="no">Cần bổ sung</button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="docs-toc" aria-label="Mục lục bài viết">
+          <div class="toc-sticky">
+            <div class="toc-title">Trên trang này</div>
+            <ul class="toc-list">
+              <li><a href="#sec-steps" class="active">1. Quy trình thao tác nhanh</a></li>
+              <li><a href="#sec-params">2. Bảng thuộc tính Layers</a></li>
+              <li><a href="https://enjibim.vn/#contact" target="_blank" rel="noopener noreferrer">Gửi ticket kỹ thuật CIC ↗</a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="help-footer">
+      <div class="wrap footer-inner">
+        <span>enjiBIM Documentation Portal (help.enjibim.vn) · Công ty Cổ phần Công nghệ và Tư vấn CIC</span>
+        <span>Chuẩn nội dung mở tự do cho phím F1 trong phần mềm</span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var ARTICLES = {
+          layers: {
+            bc: 'Quản lý Layers',
+            title: 'Layers – Quản lý lớp đối tượng trong dự án',
+            cmd: 'LAYER',
+            slug: '/v2027/vi/layers',
+            lead: 'Bảng quản lý Layers giúp phân nhóm toàn bộ đối tượng 3D (tường, cửa, nội thất) và nét vẽ 2D theo tầng hoặc hạng mục, đồng thời kiểm soát nhanh việc bật/tắt hiển thị khi triển khai bản vẽ hồ sơ.'
+          },
+          license: {
+            bc: 'Kích hoạt bản quyền',
+            title: 'Cài đặt bộ cài & kích hoạt bản quyền enjiBIM 2027',
+            cmd: 'LICENSEMANAGER',
+            slug: '/v2027/vi/license-activation',
+            lead: 'Hướng dẫn kích hoạt dùng thử 30 ngày, bản quyền đơn lẻ hoặc chuyển license sang máy tính khác trực tiếp trong trình quản lý bản quyền enjiBIM.'
+          },
+          dwg: {
+            bc: 'Nhập bản vẽ DWG',
+            title: 'Nhập & căn chỉnh bản vẽ DWG 2D làm nền dựng mô hình BIM',
+            cmd: 'IMPORTDWG',
+            slug: '/v2027/vi/import-dwg',
+            lead: 'Tận dụng hệ lưới trục và mặt bằng AutoCAD sẵn có để dựng nhanh mô hình 3D enjiBIM mà không cần vẽ lại từ đầu.'
+          },
+          ifc: {
+            bc: 'Xuất dữ liệu IFC 4',
+            title: 'Thiết lập xuất mô hình IFC 2x3 / IFC 4 phối hợp đa bộ môn',
+            cmd: 'EXPORTIFC',
+            slug: '/v2027/vi/export-ifc',
+            lead: 'Cấu hình ánh xạ tầng, thuộc tính vật liệu và hệ tọa độ trước khi chia sẻ tệp IFC với Revit, Tekla hoặc Archicad.'
+          },
+          parametric: {
+            bc: 'Cấu kiện tham số',
+            title: 'Cấu kiện tham số & Styles – Chuẩn hóa thư viện tường, cửa',
+            cmd: 'STYLEMANAGER',
+            slug: '/v2027/vi/parametric-styles',
+            lead: 'Thiết lập thông số kích thước, vật liệu theo từng bộ Style để cập nhật hàng loạt cấu kiện trên toàn bộ mặt bằng và mặt đứng.'
+          },
+          releases: {
+            bc: 'Cập nhật 2027',
+            title: 'Có gì mới trong phiên bản enjiBIM 2027',
+            cmd: 'WHATSNEW',
+            slug: '/v2027/vi/release-notes',
+            lead: 'Tổng hợp các nâng cấp về tốc độ xử lý IFC 4, đồng bộ mặt cắt 2D/3D, hỗ trợ Point Cloud và công cụ dựng nội thất trong enjiBIM 2027.'
+          },
+          troubleshoot: {
+            bc: 'Xử lý sự cố',
+            title: 'Khắc phục lỗi font tiếng Việt DWG & lỗi khung nhìn 3D',
+            cmd: 'GRAPHICSCHECK',
+            slug: '/v2027/vi/troubleshooting',
+            lead: 'Hướng dẫn kiểm tra driver OpenGL/DirectX, chuyển đổi font TCVN3/VNI và tối ưu dung lượng mô hình khi xử lý công trình lớn.'
+          }
+        };
+
+        var viewHome = document.getElementById('viewHome');
+        var viewArticle = document.getElementById('viewArticle');
+        var navBtns = document.querySelectorAll('.topnav button[data-nav]');
+        var searchInput = document.getElementById('helpSearchInput');
+        var searchClear = document.getElementById('helpSearchClear');
+        var dirCards = document.querySelectorAll('.dir-card');
+        var dirStatus = document.getElementById('dirStatusText');
+        var sidebar = document.getElementById('docsSidebar');
+        var toggleSidebarBtn = document.getElementById('toggleSidebarBtn');
+
+        function switchView(target) {
+          var isHome = target === 'home';
+          viewHome.hidden = !isHome;
+          viewArticle.hidden = isHome;
+          navBtns.forEach(function (btn) {
+            var match = btn.dataset.nav === (isHome ? 'home' : 'article');
+            if (match) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+          });
+          if (sidebar) sidebar.classList.remove('open');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        function openArticle(id) {
+          var data = ARTICLES[id] || ARTICLES.layers;
+          document.getElementById('bcTitle').textContent = data.bc;
+          document.getElementById('artTitle').textContent = data.title;
+          document.getElementById('artCmd').textContent = data.cmd;
+          document.getElementById('artSlug').textContent = data.slug;
+          document.getElementById('artLead').textContent = data.lead;
+          document.querySelectorAll('.sidebar-list button[data-article-id]').forEach(function (b) {
+            b.classList.toggle('active', b.dataset.articleId === id);
+          });
+          switchView('article');
+        }
+
+        document.querySelectorAll('[data-nav]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var dest = el.dataset.nav;
+            if (dest === 'home') switchView('home');
+            else if (dest === 'releases') openArticle('releases');
+            else if (dest === 'troubleshoot') openArticle('troubleshoot');
+            else openArticle('layers');
+          });
+        });
+
+        document.getElementById('brandHomeBtn').addEventListener('click', function (e) {
+          e.preventDefault();
+          switchView('home');
+        });
+
+        document.querySelectorAll('[data-open-article], [data-article-id]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            openArticle(btn.dataset.openArticle || btn.dataset.articleId);
+          });
+        });
+
+        function applyFilter() {
+          var q = (searchInput.value || '').trim().toLowerCase();
+          searchClear.classList.toggle('show', q.length > 0);
+          var visibleCount = 0;
+          dirCards.forEach(function (card) {
+            var hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+            var match = !q || hay.indexOf(q) !== -1;
+            card.classList.toggle('hidden-card', !match);
+            if (match) visibleCount += 1;
+          });
+          dirStatus.textContent = q
+            ? 'Tìm thấy ' + visibleCount + ' nhóm tài liệu phù hợp với "' + searchInput.value.trim() + '"'
+            : '6 chuyên mục · 24 bài hướng dẫn cốt lõi';
+        }
+
+        searchInput.addEventListener('input', applyFilter);
+        searchClear.addEventListener('click', function () {
+          searchInput.value = '';
+          applyFilter();
+          searchInput.focus();
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            switchView('home');
+            searchInput.focus();
+          }
+        });
+
+        if (toggleSidebarBtn && sidebar) {
+          toggleSidebarBtn.addEventListener('click', function () {
+            sidebar.classList.toggle('open');
+          });
+        }
+
+        document.querySelectorAll('.feedback-btns button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.feedback-btns button').forEach(function (b) {
+              b.classList.remove('picked');
+            });
+            btn.classList.add('picked');
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
